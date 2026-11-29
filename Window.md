@@ -77,7 +77,9 @@ Right-click a game:
   the game's MobyGames, PCGamingWiki and IGDB pages
 - **Edit**: a form over the embedded manifest: name; boot (DOS, Windows
   3.x, Windows 9x) with program, shell or image; for Windows, the program
-  `WINDOWS.BAT` starts and 256 colours; parent; icon. Save runs `repack
+  `WINDOWS.BAT` starts and 256 colours; parent; CPU limit (a year:
+  [machine](Machine-Settings) `cpu_max_year`, replacing another speed);
+  keys at start (`boot.input`); icon. Save runs `repack
   --manifest`, with `WINDOWS.BAT` stored as a `[[file]]`. `AUTOBOOT.DBP`,
   `PADMAP.DBP` and `DOS.YML` are generated, never edited
 - **Gamepad**: the [gamepad editor](Gamepad-Mappings#gamepad-editor)
