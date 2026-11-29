@@ -91,10 +91,14 @@ Right-click a game:
   the game's programs are greyed.
 - **Show in folder**, **Delete**
 
-A save that changes an OS image game's manifest (Edit, Gamepad, Save or
-Find IDs, Change > Boots or Parent) asks first when the game has a D:
-save: DOSBox Pure ties it to the archive's files, `DOSZ.TOML` included,
-so the repacked archive starts D: over.
+An OS image game's D: save is named and laid out by the sizes, dates and
+paths of the files D: shows, not their contents. doszer pads `DOSZ.TOML`
+and `DOS.YML` to a multiple of 4096 bytes (spec §8.3, §6.8.3), so most
+manifest edits - a name, notes, IDs, a boot setting, a gamepad or
+machine change - keep every size and the save still applies. A save
+that would change a size (`WINDOWS.BAT`, the icon, flattening, a
+parent, or a manifest past its block) asks first; an archive built
+before padding asks once.
 
 Edit and Gamepad save in the background (status bar), one at a time per
 archive, and show a dialog only on failure. Repack and Change ask first.

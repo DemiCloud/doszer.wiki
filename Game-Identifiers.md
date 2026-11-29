@@ -27,6 +27,6 @@ a click on a game saves its IDs, names the game by that title, and
 renames the archive's file after it (": " becomes " - ") with the saves
 that follow its name: `<name>.pure.zip` and `<name>-CDRIVE.sav`, and its
 play time. A parent other archives name keeps its file name. An OS image
-game's D: save (`<name>-<HASH>.sav`) doesn't survive any repack - its
-hash and sectors belong to the disk DOSBox Pure builds from the
-archive's files, `DOSZ.TOML` included - so the window asks first.
+game's D: save (`<name>-<HASH>.sav`) follows the sizes of the files D:
+shows (see [Window](Window)): with `DOSZ.TOML` padded, saving IDs keeps
+it.
