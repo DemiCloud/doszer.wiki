@@ -44,13 +44,13 @@ Three tabs (Ctrl+1 to Ctrl+3); the last one shown comes back next time.
   - **Games**: every `.dosz` under the ROM directory, as a list or grid:
     icon, name, folder, boot (flagged when the system is missing), last
     played, play time, size, the oldest Windows its programs need (red when
-    nothing here is new enough), and its disc: the first data track's
-    SHA-1, marked Redump when Redump has every disc; without a disc,
-    PureDOS when its files are a Pure DOS DAT set (see [Inspecting
-    archives](Inspecting-Archives#archives-without-a-disc)). Otherwise
-    Identified when its manifest has [`[ids]`](Game-Identifiers) (which
+    nothing here is new enough), and whether the game is known:
+    **Verified** when a datfile matched it - Redump every disc, or without
+    a disc the Pure DOS DAT its files (see [Inspecting
+    archives](Inspecting-Archives#archives-without-a-disc)) -,
+    **Identified** when its manifest has [`[ids]`](Game-Identifiers) (which
     game it is is known; no datfile vouches for the files), else
-    Unverified.
+    **Unverified**. Info shows the hashes and which datfile matched.
     Parent chains are shown, and broken ones say why. Type to filter;
     Enter or a double click plays (`doszer run`, one at a time). The System
     menu filters by system, missing system, broken chain or Unverified.
