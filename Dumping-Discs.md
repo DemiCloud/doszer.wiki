@@ -72,6 +72,15 @@ A floppy image given to `--from` (`.img`, `.ima`, `.vfd`) is copied as it
 is. DOSBox Pure mounts the content's first floppy image as A:, so an
 installer runs from there.
 
+An ImageDisk image (`.imd`) is converted to `.img`, which DOSBox Pure
+mounts and ImageDisk isn't. Only a PC disk converts: MFM, 512-byte
+sectors, every track numbered alike. FM, other sector sizes, or sectors
+missing from or added to a track's numbering (copy protection) are
+refused, since no `.img` can hold them. Trailing cylinders with no
+sectors are dropped. Sectors ImageDisk couldn't read, and tracks missing
+from the image, are zeroed and named. Sectors read with a data error
+are kept as read, and deleted-data marks are lost. Both are named.
+
 With `--floppy-dat FILE` or `build.floppy_dat` (any Logiqx datfile, e.g.
 [TOSEC](https://www.tosecdev.org/)'s `IBM PC Compatibles - Games - [IMG]`),
 floppies are looked up by SHA-1. TOSEC publishes one pack with no
