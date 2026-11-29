@@ -20,4 +20,7 @@ among them. `--no-ids` skips the lookup.
 
 For an archive built without `[ids]`, the window's Info links the
 snapshot's match and offers Save IDs, which writes them into the manifest
-(`repack --manifest`).
+(`repack --manifest`). Without an exact match (an archive named "Vinyl
+Goddess" for Vinyl Goddess from Mars), Find IDs searches the snapshot:
+every word typed at the start of a word of a title, exact titles first;
+a click on a game saves its IDs.
