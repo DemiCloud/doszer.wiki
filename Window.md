@@ -45,8 +45,12 @@ Three tabs (Ctrl+1 to Ctrl+3); the last one shown comes back next time.
     icon, name, folder, boot (flagged when the system is missing), last
     played, play time, size, the oldest Windows its programs need (red when
     nothing here is new enough), and its disc: the first data track's
-    SHA-1, marked Redump when Redump has every disc, else Unverified (or
-    PureDOS, see [Inspecting archives](Inspecting-Archives#archives-without-a-disc)).
+    SHA-1, marked Redump when Redump has every disc; without a disc,
+    PureDOS when its files are a Pure DOS DAT set (see [Inspecting
+    archives](Inspecting-Archives#archives-without-a-disc)). Otherwise
+    Identified when its manifest has [`[ids]`](Game-Identifiers) (which
+    game it is is known; no datfile vouches for the files), else
+    Unverified.
     Parent chains are shown, and broken ones say why. Type to filter;
     Enter or a double click plays (`doszer run`, one at a time). The System
     menu filters by system, missing system, broken chain or Unverified.
