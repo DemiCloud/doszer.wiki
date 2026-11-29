@@ -125,7 +125,7 @@ Options:
   -f, --force             overwrite an existing manifest
       --name NAME         canonical name (default: source directory name)
       --no-icon           don't look for the game's icon
-      --no-ids            don't look the game up on Wikidata for [ids]
+      --no-ids            don't look the game up (Pure DOS DAT, Wikidata) for its name and [ids]
       --no-media          don't identify disc images in the source
       --os PATH           OS image model: OS image path, without extension
       --shell PATH        shell model: system shell path, without extension
@@ -393,9 +393,12 @@ Options:
       --dir DIR           RetroDECK root, or the ZIP's folder (default: RetroDECK's settings, or .)
       --systems LIST      dos, windows3x, windows9x (default: all)
       --overwrite         replace archives that differ (never a shell or OS image; not for zip)
+      --saves             also copy the games' saves (a newer one there is kept)
+      --delete            with --all: delete archives there that aren't exported (not for zip)
       --flat              every game in roms, no folder per system (zip only)
   -n, --dry-run           show the copies without making them
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
+      --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else doszer's once set up)
       --no-log            don't record this run in the logs
       --format FMT        output: fancy, plain, json, yaml, toml, csv (default: fancy on a terminal)
   -h, --help              show this help

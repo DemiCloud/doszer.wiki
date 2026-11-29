@@ -36,6 +36,17 @@ copy).
   frontend's copy may have changed through play.
 - `--systems dos,windows3x,windows9x` limits the export; `-n` shows the
   copies.
+- `--saves` also copies each game's saves (`<name>.pure.zip`,
+  `<name>-CDRIVE.sav`, `<name>-<HASH>.sav`, from its save folder or
+  `--save-dir`) into `saves/<system>/`, where RetroArch keeps a game's
+  saves per ROM folder. By modification time: missing there, copied;
+  older there, replaced; newer there (played since), kept and reported.
+- `--delete` makes the export a sync, as rsync's `--delete`: archives
+  (`.dosz`, `.dosp`) in the exported systems' `roms/<system>/` that
+  aren't in the library are deleted - only with `--all`, since a partial
+  export would delete the rest. The `bios` folder, saves and other files
+  there (ES-DE's) are never touched; `-n` lists the deletions first.
+  The window's Export calls it Delete others and asks before it runs.
 
 ### To a ZIP
 
