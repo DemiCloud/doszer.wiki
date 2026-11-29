@@ -11,6 +11,13 @@ Wikidata lookup for [`[ids]`](Game-Identifiers): The Ultimate Doom
 installed from its CD, in a folder called `stuff`, is The Ultimate Doom.
 `--no-ids` skips both lookups.
 
+A matched set's DOSC file (Pure DOS DAT's tested launch settings,
+fetched and cached, never built in) gives the manifest its root
+`DOS.YML` settings: hardware keys as [`[machine]`](Machine-Settings)
+(one speed key), and `run_input` as `boot.input` when the game has a
+startup program. Its `run_path`, launch variants, patches and config
+files are left. The Ultimate Doom gets `cpu_max_year = 1995`.
+
 ## Boot model
 
 Without `--exec`, `--shell`, `--os` or `--boot`, the model comes from the
