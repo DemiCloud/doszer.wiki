@@ -15,7 +15,8 @@ wikidata` refreshes it). Wikidata carries the other three IDs (P11688,
 P6337, P5794). The lookup tries the game's name, then its first disc's
 Redump name with region tags removed, and takes the first that exactly one
 game has: "Ultimate Doom, The (USA, Europe) ..." is The Ultimate Doom. A
-title several games share is left to you. `--no-ids` skips the lookup.
+title several games share is left to you; a year, when known, picks
+among them. `--no-ids` skips the lookup.
 
 For an archive built without `[ids]`, the window's Info links the
 snapshot's match and offers Save IDs, which writes them into the manifest

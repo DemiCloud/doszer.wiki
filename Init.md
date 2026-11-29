@@ -1,6 +1,16 @@
 `doszer init SOURCE` writes a commented `DOSZ.TOML`. It prints one line
 per decision and why.
 
+## Name
+
+`--name`, else the source folder's name - unless the source has no disc
+and its files are a [Pure DOS DAT](Inspecting-Archives) set (CRC-32 and
+size of every file of the set, folders aside; the datfiles fetched when a
+week old). Then the set's title names it, and its year helps the
+Wikidata lookup for [`[ids]`](Game-Identifiers): The Ultimate Doom
+installed from its CD, in a folder called `stuff`, is The Ultimate Doom.
+`--no-ids` skips both lookups.
+
 ## Boot model
 
 Without `--exec`, `--shell`, `--os` or `--boot`, the model comes from the
