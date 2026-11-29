@@ -41,7 +41,9 @@ rebuilt as Redump has them), it looks them up.
 a bare ISO (one Mode 1 track), or a zip of either. It writes the same
 `disc<N>.cue` and per-track files a dump would (each track from its pregap
 to the next, `PREGAP` filled with zeros) and checks them the same way. The
-original is untouched.
+original is untouched. An image already imported into `DIR` (the same
+CUE sheet and track bytes) is reused, not written again as the next
+disc, so a retried import keeps one disc.
 
 From there on, an imported disc is indistinguishable from a dumped one:
 two exact copies build byte-identical archives, since §8.2 dates a disc's
@@ -70,7 +72,8 @@ mount or a disk without FAT (copy-protected or not DOS).
 
 A floppy image given to `--from` (`.img`, `.ima`, `.vfd`) is copied as it
 is. DOSBox Pure mounts the content's first floppy image as A:, so an
-installer runs from there.
+installer runs from there. The same image already in `DIR` under its name
+is reused; a different one there is refused.
 
 An ImageDisk image (`.imd`) is converted to `.img`, which DOSBox Pure
 mounts and ImageDisk isn't. Only a PC disk converts: MFM, 512-byte
