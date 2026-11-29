@@ -1,0 +1,49 @@
+`install` and `run` use the DOSBox Pure libretro core doszer embeds (1.0
+Preview 8, `make core`), in a window of their own. The core is unpacked to
+the user cache on first use. doszer passes it options directly, so no
+frontend configuration is read or changed.
+
+Builds: linux/amd64 and linux/arm64 (glibc 2.28+, the system's SDL2;
+WSLg under WSL) and windows/amd64 (SDL bundled).
+
+## Directories
+
+- **System** (shells, OS images): `paths.system` (`--system-dir`), else
+  `./system`, else `system/` beside doszer, else RetroDECK's `bios_path`.
+  `os = 'dosbox_pure/Win98'` is then `system/dosbox_pure/Win98.vhd` (or
+  `.img`).
+- **Saves** (`run`): `paths.saves` (`--save-dir`), else `./saves`, else
+  `saves/` beside doszer, else, for an archive under RetroDECK's
+  `roms_path`, `<saves_path>/<archive's folder>`. That's RetroArch's
+  sort-by-content-directory (`roms/dos/Game.dosz` saves in `saves/dos`),
+  so `run` and RetroDECK continue each other's games. Otherwise, and
+  always for `install`, `doszer/saves` in the user cache.
+
+## Controllers
+
+The first connected controller is port 1, the next port 2, plugged in
+before or during play. Each is a RetroPad, so the archive's
+[`[[input.pad]]`](Gamepad-Mappings), DOSBox Pure's built-in mappings and
+its Controller Mapper (L3 by default) work as in RetroArch. Buttons go by
+position: the bottom face button is the RetroPad's B, whatever it's
+labelled.
+
+## Hotkeys
+
+| Keys | |
+|---|---|
+| Click | capture the mouse |
+| Ctrl+F10 | release the mouse |
+| Alt+Pause | pause/resume (releases the mouse) |
+| Alt+Enter | fullscreen |
+| Alt+F12 (hold) | fast-forward, muted |
+| Ctrl+F5 | screenshot at the game's resolution, to `~/Pictures/doszer` |
+| Ctrl+F4 | next disc or floppy image, named in the title |
+
+Pause, fast-forward, screenshot, disc swap and mouse release are DOSBox's
+own keys. On a Steam Deck, put them on a Steam menu or the back buttons.
+A game's rarely used keys belong in the archive's action wheel
+(`[[input.pad]]` `wheel`), so they work the same in RetroArch.
+
+Under WSLg the desktop pointer stays visible over the window (WSLg draws
+it on the Windows side); use the Windows build there.

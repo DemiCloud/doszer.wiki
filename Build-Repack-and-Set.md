@@ -1,0 +1,84 @@
+`build` makes an archive from a source directory. `repack` rebuilds one
+from its embedded manifest, or from `--manifest FILE` (an edited copy, or
+one retrofitted onto a legacy archive). `set` changes an archive's parent,
+shell or OS image in place. Disc conversion: [Media
+conversion](Media-Conversion).
+
+## Output
+
+`<name>.dosz` in the current directory by default. `--name` overrides the
+manifest's `name`, which defaults to the source directory's name. An
+output inside the source is replaced, not collected into the next build.
+
+The ZIP comment holds the game's name, the doszer version and the project
+URL. It has no date, so the same source built twice by the same doszer is
+the same file. It's outside the reproducibility rules (§8.4), and `verify`
+ignores it.
+
+`repack` copies every entry it doesn't change through still compressed,
+and writes it exactly as a fresh build would, so repacking a doszer
+archive reproduces it byte for byte.
+
+## Disc checks
+
+Each `[[source.media]]` entry is matched against the build's disc images
+(spec §7.3). Ogg tracks can't be checked and are skipped with a warning.
+A disc not found fails the build only if `[[extract]]` reads it; otherwise
+it's a warning (a failure under `--strict`).
+
+## Paths
+
+- Paths match case-insensitively (spec §2). Two files differing only in
+  case are one: the one sorting last wins (`readme.txt` over
+  `README.TXT`), with a warning (a failure under `--strict`).
+- Manifest paths and entry names are `/`-separated, with no empty, `.` or
+  `..` component and no `\`. `GAME/./X.TXT`, `GAME//X.TXT` or a trailing
+  `/` are rejected, not cleaned. `[[extract]] from = "/"` is the disc's
+  root.
+- `build` rejects a source file name containing `\`.
+- `repack` normalizes legacy entry names: `GAME\X.TXT`, `./GAME/X.TXT` and
+  `/GAME/X.TXT` become `GAME/X.TXT`. An entry escaping the archive
+  (`../X.TXT`) or two entries with one path are errors.
+
+## Dry run and flattening
+
+`build --dry-run` prints the planned trim, flatten, media conversion and
+rewrites without writing anything. For each path flattening moves, it
+searches files up to 8 MB for references, suggests `[[layout.rewrite]]`
+rules, and reports references in binary files (any NUL byte), which can't
+be rewritten. A rewrite applies to any NUL-free file its `files` patterns
+name (spec §6.5).
+
+`--flatten` (on `build` and `repack`) turns flattening on and records it
+in the archive's manifest: `flatten = true`, the suggested rewrites, and
+`boot.exec`, `boot.disc` and the icon path updated. An installer's
+`C:\DYNAMIX\BAKCD` becomes `C:\BAKCD`, and `directory = \DYNAMIX\BAKCD` in
+its `RESOURCE.CFG` with it. The window flattens by default.
+
+## set
+
+```sh
+doszer set --os 'dosbox_pure/Win98:dosbox_pure/Windows 98' *.dosz
+doszer set --parent 'Base Game (v2).dosz' 'Expansion.dosz'
+doszer set *.dosz        # show each archive's settings
+```
+
+`OLD:NEW` changes only archives currently set to exactly `OLD` (DOSBox
+Pure matches names exactly). A bare `NEW` changes every archive the
+setting applies to: `--os` those booting an image, `--shell` those booting
+a shell. Only the manifest, `AUTOBOOT.DBP` and the parent marker are
+rewritten and everything else is copied through, so it takes seconds. The
+result is what `repack` would make from the edited manifest.
+
+`manifest FILE.dosz` prints the embedded manifest, to edit and pass to
+`repack --manifest`.
+
+## Warnings
+
+`build`, `repack` and `set` warn when `boot.shell` or `boot.os` isn't in
+the system directory here, or differs only in case. It's a warning, not an
+error, since archives may be played elsewhere, and it's skipped without a
+system directory.
+
+None of them writes a root `.parent` file other than the manifest's
+marker: DOSBox Pure refuses an archive with two.
