@@ -201,7 +201,7 @@ See [Start](Start).
 Usage: doszer run [options] ARCHIVE.dosz
 
 Options:
-      --fresh             play without saves: none read, none kept
+      --no-saves          play without saves: none read, none kept
       --option KEY=VALUE  DOSBox Pure core option for this session (repeatable)
       --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else RetroDECK's)
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)

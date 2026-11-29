@@ -1,6 +1,6 @@
 `doszer run FILE.dosz` plays an archive in the [built-in
 player](Built-in-Player). Saves are named after the archive in the save
-directory, so the next `run` continues; `--fresh` reads and keeps none.
+directory, so the next `run` continues; `--no-saves` reads and keeps none.
 An OS image archive runs under "Discard" (spec §12): the image is never
 written, and only the archive's own D: changes are kept.
 
