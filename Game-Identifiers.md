@@ -23,4 +23,5 @@ snapshot's match and offers Save IDs, which writes them into the manifest
 (`repack --manifest`). Without an exact match (an archive named "Vinyl
 Goddess" for Vinyl Goddess from Mars), Find IDs searches the snapshot:
 every word typed at the start of a word of a title, exact titles first;
-a click on a game saves its IDs.
+a click on a game saves its IDs and names the archive's game by that
+title (the file keeps its name: DOSBox Pure names saves after it).
