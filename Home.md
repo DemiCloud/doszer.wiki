@@ -8,6 +8,7 @@ from `DOSZ.TOML` manifests, and is the reference implementation of the
 - [Getting started](Getting-Started): from a CD, an image or a folder to a `.dosz`
 - [Boot models](Boot-Models): plain DOS, a Windows 3.x shell, a Windows 9x image
 - [Commands](Commands): every command's usage, generated from `--help`
+- [Specification](Specification): the DOSZ manifest format, summarized
 
 ## Making archives
 

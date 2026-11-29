@@ -4,6 +4,7 @@
 - [Getting started](Getting-Started)
 - [Boot models](Boot-Models)
 - [Commands](Commands)
+- [Specification](Specification)
 
 **Making archives**
 - [Dumping discs](Dumping-Discs)
