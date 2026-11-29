@@ -19,6 +19,18 @@ WSLg under WSL) and windows/amd64 (SDL bundled).
   so `run` and RetroDECK continue each other's games. Otherwise, and
   always for `install`, `doszer/saves` in the user cache.
 
+## Status bar
+
+Along the window's bottom, hidden in fullscreen: Running, Paused or
+Fast-forward; frames run a second and the speed against the core's own
+rate; the disc in the drive, when there are several; the mouse; the
+game's resolution and the core's version. The window is opened that much
+taller, so the game keeps its whole-pixel scale.
+
+While Alt+F12 is held the core is told it is fast-forwarding, as
+RetroArch tells it: it skips drawing most frames and runs fixed cycles
+(10000 in real mode, 30000 in protected mode) until it ends.
+
 ## Controllers
 
 The first connected controller is port 1, the next port 2, plugged in
