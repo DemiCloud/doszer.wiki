@@ -46,7 +46,7 @@ copy).
   aren't in the library are deleted - only with `--all`, since a partial
   export would delete the rest. The `bios` folder, saves and other files
   there (ES-DE's) are never touched; `-n` lists the deletions first.
-  The window's Export calls it Delete others and asks before it runs.
+  The window's Export calls it Sync and asks before it runs.
 
 ### To a ZIP
 
