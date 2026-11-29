@@ -91,6 +91,11 @@ Right-click a game:
   the game's programs are greyed.
 - **Show in folder**, **Delete**
 
+A save that changes an OS image game's manifest (Edit, Gamepad, Save or
+Find IDs, Change > Boots or Parent) asks first when the game has a D:
+save: DOSBox Pure ties it to the archive's files, `DOSZ.TOML` included,
+so the repacked archive starts D: over.
+
 Edit and Gamepad save in the background (status bar), one at a time per
 archive, and show a dialog only on failure. Repack and Change ask first.
 
@@ -107,7 +112,7 @@ archive, and show a dialog only on failure. Repack and Change ask first.
 ## Settings
 
 Tools > Settings (Ctrl+,): folders (typed or Browse: Windows' picker,
-zenity or kdialog), default shell and image, Ogg quality, Redump datfile.
+zenity or kdialog), default shell and image, Ogg quality, Redump datfile, floppy datfile.
 Save writes the config file, keeping comments. Empty fields fall back to
 the defaults, shown greyed.
 

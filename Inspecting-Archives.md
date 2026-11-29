@@ -69,6 +69,7 @@ exits 0.
 | `type` | A `.dosz` used as a parent with no programs, or a `.dosp` nothing uses |
 | `start` | No program to start: DOSBox Pure's start menu opens |
 | `pad` | Port 1 rebinds `l3` without binding `menu`; wheel items nothing opens; a `wheel` with no items; keyboard bindings without labels |
+| `ids` | No [`[ids]`](Game-Identifiers), though exactly one game in the built-in Wikidata snapshot has the archive's name (Info's Save IDs adds them) |
 
 ## env
 
