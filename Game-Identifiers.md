@@ -23,5 +23,10 @@ snapshot's match and offers Save IDs, which writes them into the manifest
 (`repack --manifest`). Without an exact match (an archive named "Vinyl
 Goddess" for Vinyl Goddess from Mars), Find IDs searches the snapshot:
 every word typed at the start of a word of a title, exact titles first;
-a click on a game saves its IDs and names the archive's game by that
-title (the file keeps its name: DOSBox Pure names saves after it).
+a click on a game saves its IDs, names the game by that title, and
+renames the archive's file after it (": " becomes " - ") with the saves
+that follow its name: `<name>.pure.zip` and `<name>-CDRIVE.sav`, and its
+play time. A parent other archives name keeps its file name. An OS image
+game's D: save (`<name>-<HASH>.sav`) doesn't survive any repack - its
+hash and sectors belong to the disk DOSBox Pure builds from the
+archive's files, `DOSZ.TOML` included - so the window asks first.
