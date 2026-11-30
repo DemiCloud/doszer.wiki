@@ -100,8 +100,8 @@ archive against Redump.
 A ZIP using only Store and Deflate (`.ogg` and `store` extensions
 stored), with a deterministic structure:
 
-- entries sorted by path, no directory entries, no extra fields, zero
-  external attributes;
+- entries sorted by path, no directory entries, no extra fields (but
+  ZIP64's for a file of 4 GiB or more), zero external attributes;
 - each entry dated by its source: a file's own time, a disc file's
   recorded time, a whole disc image's volume creation date, and
   1980-01-01 for generated files. Two people dumping the same disc build
