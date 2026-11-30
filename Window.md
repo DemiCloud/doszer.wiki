@@ -153,12 +153,20 @@ on by default in both flows and in Edit.
 With no config file, the window asks where to keep settings, saves and
 play time:
 
+- **RetroDECK** (offered first when RetroDECK's `retrodeck.json` names
+  existing ROM and BIOS folders): the user config file, with `paths.roms`
+  set to RetroDECK's `roms/dos`, `roms/windows3x` and `roms/windows9x`
+  (those that exist; else `roms_path` itself), `paths.system` to
+  `bios_path`, `paths.sources` in `~/.local/share/doszer`. `paths.saves`
+  stays unset, so `run` keeps a game's saves where RetroDECK's RetroArch
+  does (`<saves_path>/<system>`). Nothing is created in RetroDECK's
+  folders.
 - **Portable**: everything beside doszer, as `doszer env portable` sets up
   (not offered if that folder isn't writable).
 - **User profile**: `~/.config/doszer/config.toml`
-  (`%APPDATA%\doszer\config.toml`), with `roms`, `system` and `saves` in
-  `~/.local/share/doszer` (`%USERPROFILE%\doszer`), or RetroDECK's folders
-  when RetroDECK is installed.
+  (`%APPDATA%\doszer\config.toml`), with `roms`, `system`, `saves` and
+  `sources` in `~/.local/share/doszer` (`%USERPROFILE%\doszer`), RetroDECK
+  or not.
 - **Don't save**: nothing is written; the question returns next time.
 
 State lives in `state/` beside doszer when portable, else
