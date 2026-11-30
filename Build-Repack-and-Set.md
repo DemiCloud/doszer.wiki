@@ -6,9 +6,16 @@ conversion](Media-Conversion).
 
 ## Output
 
-`<name>.dosz` in the current directory by default. `--name` overrides the
-manifest's `name`, which defaults to the source directory's name. An
-output inside the source is replaced, not collected into the next build.
+`build` writes `<name>.dosz` in the current directory by default,
+`repack` beside its input (replacing it when the name matches). `--name`
+overrides the manifest's `name`, which defaults to the source directory's
+name. A name must be a plain file name on every system (spec §11): no
+`/ \ : * ? " < > |`, no control characters, no leading dot, no device
+name such as `NUL`, at most 200 characters; so an archive's name can't
+send its output anywhere else. `init`, `make`, `child` and the window
+derive names that meet it (a folder `Game.` gives `Game`, a program
+`NUL.EXE` gives `NUL_`). An output inside the source is replaced, not
+collected into the next build.
 
 The ZIP comment holds the game's name, the doszer version and the project
 URL. It has no date, so the same source built twice by the same doszer is
