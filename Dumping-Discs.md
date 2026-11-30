@@ -78,7 +78,9 @@ mount or a disk without FAT (copy-protected or not DOS).
 A floppy image given to `--from` (`.img`, `.ima`, `.vfd`) is copied as it
 is. DOSBox Pure mounts the content's first floppy image as A:, so an
 installer runs from there. The same image already in `DIR` under its name
-is reused; a different one there is refused.
+is reused; a different one there is refused. A zip of floppy images and
+nothing else (a disk set) imports each the same way, in name order, under
+its own name; a zip with anything else in it is a game's files.
 
 An ImageDisk image (`.imd`) is converted to `.img`, which DOSBox Pure
 mounts and ImageDisk isn't. Only a PC disk converts: MFM, 512-byte

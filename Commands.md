@@ -62,7 +62,7 @@ Options:
       --drive DRIVE       drive to read, e.g. E: or /dev/sg1 (default: first drive with a disc)
       --floppy DRIVE      floppy drive to read to an image, e.g. A: or /dev/fd0
       --floppy-dat FILE   datfile to identify floppy images by (default: build.floppy_dat)
-      --from FILE         import a disc image (.cue, .iso, or a .zip of one), a floppy image (.img, .ima, .vfd, .imd) or a game's archive (.zip, or a .dosz without a valid manifest)
+      --from FILE         import a disc image (.cue, .iso, or a .zip of one), a floppy image (.img, .ima, .vfd, .imd, or a .zip of them) or a game's archive (.zip, or a .dosz without a valid manifest)
       --offset SAMPLES    --from: drive read offset the image's audio wasn't corrected for
       --no-log            don't record this run in the logs
       --format FMT        output: fancy, plain (default: fancy on a terminal)
