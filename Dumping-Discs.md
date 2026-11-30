@@ -40,8 +40,13 @@ rebuilt as Redump has them), it looks them up.
 `dump --from FILE` takes a CUE sheet with BIN or WAV files in any layout,
 a bare ISO (one Mode 1 track), or a zip of either. It writes the same
 `disc<N>.cue` and per-track files a dump would (each track from its pregap
-to the next, `PREGAP` filled with zeros) and checks them the same way. The
-original is untouched. An image already imported into `DIR` (the same
+to the next, `PREGAP` filled with zeros; track 1's pregap is dropped, as
+Redump's layout has none) and checks them the same way. The original is
+untouched. A sheet with no consistent layout is refused before anything
+is written: track numbers outside 1-99 or not increasing, an index out
+of order or going back, a FILE listed twice or that is a folder, an empty
+track, a track that isn't whole sectors, a WAV whose data runs past its
+end. A failed import leaves nothing in `DIR`. An image already imported into `DIR` (the same
 CUE sheet and track bytes) is reused, not written again as the next
 disc, so a retried import keeps one disc.
 
