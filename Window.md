@@ -120,7 +120,9 @@ archive, and show a dialog only on failure. Repack and Change ask first.
 ## Settings
 
 Tools > Settings (Ctrl+,): folders (typed or Browse: Windows' picker,
-zenity or kdialog), default shell and image, Ogg quality, Redump datfile, floppy datfile.
+zenity or kdialog), the games folders' layout (one folder, or a folder
+per system and their names: [Configuration](Configuration#games-folder-layout)),
+default shell and image, Ogg quality, Redump datfile, floppy datfile.
 Save writes the config file, keeping comments. Empty fields fall back to
 the defaults, shown greyed.
 
@@ -132,8 +134,9 @@ the defaults, shown greyed.
    files, one CUE (or zip) per disc. Several chosen or dropped together
    are one game's discs, ordered by name (Disc 1 ... Disc 10).
 2. **Options**: name; OS (Auto, DOS, Windows 3.x, Windows 9x); CD audio
-   (Ogg Vorbis with ffmpeg, else WAV); ROM folder or a system subfolder
-   (e.g. RetroDECK's `windows9x`); keep the source; install first (on by
+   (Ogg Vorbis with ffmpeg, else WAV); the games folder (with a folder
+   per system, the archive goes in its system's, known once `init` has
+   chosen the boot model); keep the source; install first (on by
    default).
 3. **Build**: `dump` (or `dump --from`) into `paths.sources/<name>`,
    `init`, then `install`: run the setup in DOSBox Pure and close it.
@@ -153,20 +156,22 @@ on by default in both flows and in Edit.
 With no config file, the window asks where to keep settings, saves and
 play time:
 
-- **RetroDECK** (offered first when RetroDECK's `retrodeck.json` names
-  existing ROM and BIOS folders): the user config file, with `paths.roms`
-  set to RetroDECK's `roms/dos`, `roms/windows3x` and `roms/windows9x`
-  (those that exist; else `roms_path` itself), `paths.system` to
-  `bios_path`, `paths.sources` in `~/.local/share/doszer`. `paths.saves`
-  stays unset, so `run` keeps a game's saves where RetroDECK's RetroArch
-  does (`<saves_path>/<system>`). Nothing is created in RetroDECK's
-  folders.
+- **RetroDECK**: the user config file, with `paths.roms` set to
+  RetroDECK's ROM folder, `layout.systems = true` (its `dos`,
+  `windows3x` and `windows9x` subfolders, ES-DE's), `paths.system` to its
+  BIOS folder and `paths.sources` in `~/.local/share/doszer`.
+  `paths.saves` stays unset, so `run` keeps a game's saves where
+  RetroDECK's RetroArch does (`<saves_path>/<system>`). Its folders come
+  from `retrodeck.json` when it names existing ones (the choice is then
+  offered first, and recommended); otherwise Choose asks for a RetroDECK
+  folder holding `roms` and `bios` (a synced copy, on Windows). Nothing is
+  created in RetroDECK's folders.
 - **Portable**: everything beside doszer, as `doszer env portable` sets up
-  (not offered if that folder isn't writable).
+  (not offered if that folder isn't writable); one games folder.
 - **User profile**: `~/.config/doszer/config.toml`
   (`%APPDATA%\doszer\config.toml`), with `roms`, `system`, `saves` and
-  `sources` in `~/.local/share/doszer` (`%USERPROFILE%\doszer`), RetroDECK
-  or not.
+  `sources` in `~/.local/share/doszer` (`%USERPROFILE%\doszer`); one games
+  folder.
 - **Don't save**: nothing is written; the question returns next time.
 
 State lives in `state/` beside doszer when portable, else

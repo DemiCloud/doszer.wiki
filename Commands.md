@@ -24,7 +24,7 @@ Commands:
   deps       show what archives need: parents, shell or OS image
   verify     check archives against their manifests and the specification
   lint       warn about what makes archives worse without making them wrong
-  export     copy archives into RetroDECK's folders or a ZIP, with what they need
+  export     copy archives, with what they need, into a frontend's folders or a ZIP
   logs       list recorded runs, show one, pack them into a ZIP, or delete them
   env        show the directories, images and tools doszer finds here
   config     show, change or write doszer's configuration
@@ -106,6 +106,8 @@ Options:
       --install           run the game's setup in DOSBox Pure first
       --start PROGRAM     program the game starts with (default: asked, else the likely one)
       --rom-dir DIR       archive directory (default: paths.roms, else ./roms, else RetroDECK's)
+      --layout LAYOUT     games in the archive directory: flat or systems (default: layout.systems)
+      --folders LIST      systems' subfolders: DOS,WIN3X,WIN9X (default: layout's)
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --format FMT        output: fancy, plain (default: fancy on a terminal)
   -h, --help              show this help
@@ -384,18 +386,18 @@ See [Inspecting archives](Inspecting-Archives).
 ## export
 
 ```
-Usage: doszer export [options] FILE...
-       doszer export --all [DIR...]
+Usage: doszer export [options] --to LAYOUT FILE...
+       doszer export [options] --to LAYOUT --all [DIR...]
 
 Options:
-      --all               export every .dosz under DIR (default: the ROM directories)
-      --to TYPE           retrodeck or zip (default: retrodeck)
-      --dir DIR           RetroDECK root, or the ZIP's folder (default: RetroDECK's settings, or .)
+      --all               export every .dosz under DIR (default: the games folders)
+      --to LAYOUT         folder layout: retrodeck, plain
+      --zip               write the layout into a new ZIP in --dir
+      --dir DIR           the layout's root folder, or the ZIP's (default: the frontend's settings, or .)
       --systems LIST      dos, windows3x, windows9x (default: all)
-      --overwrite         replace archives that differ (never a shell or OS image; not for zip)
+      --overwrite         replace archives that differ (never a shell or OS image; not for --zip)
       --saves             also copy the games' saves (a newer one there is kept)
-      --delete            with --all: delete archives there that aren't exported (not for zip)
-      --flat              every game in roms, no folder per system (zip only)
+      --delete            with --all: delete archives there that aren't exported (not for --zip)
   -n, --dry-run           show the copies without making them
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else doszer's once set up)
@@ -404,7 +406,7 @@ Options:
   -h, --help              show this help
 ```
 
-See [Frontend setup](Frontend-Setup#exporting-to-retrodeck).
+See [Frontend setup](Frontend-Setup#exporting).
 
 ## logs
 
@@ -469,6 +471,8 @@ Usage: doszer gui [options] [FILE|DIR...]
 
 Options:
       --rom-dir DIR       archive directory (default: paths.roms, else ./roms, else RetroDECK's)
+      --layout LAYOUT     games in the archive directory: flat or systems (default: layout.systems)
+      --folders LIST      systems' subfolders: DOS,WIN3X,WIN9X (default: layout's)
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else doszer's once set up)
   -h, --help              show this help

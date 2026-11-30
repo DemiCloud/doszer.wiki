@@ -15,7 +15,7 @@ page() {
     pad) echo "Gamepad-Mappings|Gamepad mappings" ;;
     prepare) echo "SPECIAL" ;;
     info|verify|lint|env) echo "Inspecting-Archives|Inspecting archives" ;;
-    export) echo "Frontend-Setup#exporting-to-retrodeck|Frontend setup" ;;
+    export) echo "Frontend-Setup#exporting|Frontend setup" ;;
     logs) echo "Logs|Logs" ;;
     config) echo "Configuration|Configuration" ;;
     gui) echo "Window|Window" ;;

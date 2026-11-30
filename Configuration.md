@@ -19,6 +19,12 @@ system  = "/path/to/system"        # DOSBox Pure's system directory (shells, OS 
 saves   = "/path/to/saves"
 sources = "/path/to/sources"       # where dumped and imported games are kept
 
+[layout]
+systems   = false                  # true: a subfolder per system in each games folder
+dos       = "dos"
+windows3x = "windows3x"
+windows9x = "windows9x"
+
 [defaults]
 os    = "dosbox_pure/Windows 98 (games)"  # init's image for Windows 9x games
 shell = "dosbox_pure/Windows 3.1"         # init's shell for Windows 3.x games
@@ -51,7 +57,7 @@ The first that exists:
 
 | Setting | Defaults |
 |---|---|
-| `paths.roms` | `./roms`, `roms/` beside doszer, RetroDECK's `roms_path` (its `dos/`, `windows3x/`, `windows9x/` found within) |
+| `paths.roms` | `./roms`, `roms/` beside doszer, RetroDECK's `roms_path` |
 | `paths.system` | `./system`, `system/` beside doszer, RetroDECK's `bios_path` |
 | `paths.sources` | `./sources`, `sources/` beside doszer, the data folder's `sources` once set up (`~/.local/share/doszer/sources`, `%USERPROFILE%\doszer\sources`); until then a temporary folder |
 | `paths.saves` | `./saves`, `saves/` beside doszer; for `run`, RetroDECK's `saves_path/<folder>` for an archive under its `roms_path`; doszer's cache once set up; until then a temporary folder per game |
@@ -62,6 +68,25 @@ RetroDECK's paths come from its `retrodeck.json`, read-only. Its
 
 `doszer env` and `doszer config` show which applies and where it came
 from.
+
+## Games folder layout
+
+`layout.systems` decides where games go in each `paths.roms` folder, and
+nothing else does:
+
+- `false` (the default; portable and user profile setups): in the folder
+  itself. The window lists archives at any depth below it.
+- `true` (the RetroDECK setup): in a subfolder per system, named by
+  `layout.dos`, `layout.windows3x` and `layout.windows9x` (ES-DE's names
+  by default; two systems may share one). A game's system comes from its
+  manifest: `boot.shell` is Windows 3.x unless its name says 9x,
+  `boot.os` Windows 9x unless its name says 3.x, neither DOS. `make` and
+  the window's Import a disc and Build a folder build into it (created
+  when needed), so the folder is known only after `init` has chosen the
+  boot model; the window lists only these subfolders.
+
+Flags: `--layout flat|systems` and `--folders DOS,WIN3X,WIN9X` on `make`
+and `gui`. A folder name is one plain name, never a path.
 
 ## doszer config
 
