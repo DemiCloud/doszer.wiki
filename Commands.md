@@ -202,11 +202,14 @@ See [Start](Start).
 
 ```
 Usage: doszer run [options] ARCHIVE.dosz
+       doszer run [options] --shell NAME | --os NAME
 
 Options:
       --no-saves          play without saves: none read, none kept
       --option KEY=VALUE  DOSBox Pure core option for this session (repeatable)
+      --os NAME           boot the OS image NAME from the system directory, with no game
       --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else RetroDECK's)
+      --shell NAME        boot the shell NAME from the system directory, with no game
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --format FMT        output: fancy, plain (default: fancy on a terminal)
   -h, --help              show this help

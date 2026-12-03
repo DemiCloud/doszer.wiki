@@ -8,6 +8,22 @@ written, and only the archive's own D: changes are kept.
 `midi=mt32`; the `dosbox_pure_` prefix is optional; keys are in DOSBox
 Pure's `core_options.h`). §12's options can't be changed.
 
+## Debugging a shell or OS image
+
+`doszer run --shell NAME` or `--os NAME` boots a shell or OS image from the
+system directory (`NAME` as in `boot.shell` and `boot.os`) with no game, as
+DOSBox Pure would, with temporary saves. An OS image runs under "Discard".
+
+Dropping a file on the player window restarts the session with it loaded,
+to look at in the guest. The libretro core can't load content into a
+running session (only DOSBox Pure's standalone build can, `DBPS_OpenContent`
+under `DBP_STANDALONE`), so each drop is a fresh boot of the runtime. An
+archive's files are laid on D: (or C: under a shell) without what would
+start something by itself: its `AUTOBOOT.DBP` and `DOSBOX.BAT` are left
+out, and for an OS image its `WINDOWS.BAT`, which the image would run and
+then shut down, is renamed `WINDOWS.BAK`. Any other file (an ISO, CUE, IMG)
+is mounted as a disc.
+
 ## Opening files
 
 `doszer FILE.dosz` with no command does the same, so doszer can be the
