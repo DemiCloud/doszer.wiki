@@ -40,6 +40,13 @@ original.
   image. That takes a few seconds; `--no-reg` skips it and the black
   desktop.
 
+## Runtime manifest
+
+`--provides win98,win95` writes `<output name>.runtime.toml` beside the
+image, declaring what it runs (lint and the window read it; see [Boot
+models](Boot-Models#what-a-system-provides)). Nothing in an image tells 95,
+98 and Me apart, so doszer doesn't guess.
+
 ## STARTRUN.VBS
 
 ```vbs
