@@ -54,7 +54,11 @@ the system. Imports by ordinal show as `#5`, delay-loaded ones are marked
 in the structured formats. DOS and 16-bit (NE) programs have no imports and
 are left out; a Windows program that can't be read is listed as skipped.
 `--format json` also gives each program's imports, machine and subsystem
-version. Only the archive's own files are read, not its parents'.
+version. Only the archive's own files are read, not its parents'. The result is
+cached in the user cache directory (`doszer/imports`), keyed like the hash
+cache by the archive's size, modification time and central directory, so
+it's computed once per state of the archive; it's never stored in the
+archive or its manifest.
 
 ## verify
 
