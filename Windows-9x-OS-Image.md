@@ -27,6 +27,9 @@ original.
   `SYSTEM.INI`): what a session without a game shows.
 - [PRESSKEY](https://github.com/DemiCloud/presskey) (embedded, MIT) as
   `C:\WINDOWS\PRESSKEY.EXE`, with its licence.
+- [WAITEXE](https://github.com/DemiCloud/waitexe) (embedded, MIT) as
+  `C:\WINDOWS\WAITEXE.EXE`, with its licence: waits for a named process to
+  start, then to end (`doszer start --wait`).
 - Removes the Recycle Bin's contents, `WINDOWS\TEMP`, `WINDOWS\Recent`,
   `WIN386.SWP`, `~*.TMP`, `BOOTLOG.PRV`, `SCANDISK.LOG`, `FOUND.*`.
 - Lays each `--add DIR` over C: (new long names get `~N` short names).

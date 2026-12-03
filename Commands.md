@@ -191,6 +191,7 @@ Options:
       --display MODE      Windows 9x: switch to WxHxBPP first (640x480x8: 256 colours)
   -n, --dry-run           show the change without writing
   -f, --force             replace an existing WINDOWS.BAT
+      --wait              Windows 9x: wait for the program's process to end
       --no-log            don't record this run in the logs
       --format FMT        output: fancy, plain, json, yaml, toml, csv (default: fancy on a terminal)
   -h, --help              show this help

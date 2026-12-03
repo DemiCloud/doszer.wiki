@@ -19,7 +19,12 @@ For an OS image:
   is restored first with `REGEDIT /S`;
 - `--display 640x480x8` switches Windows 98's mode first, with no restart
   (QuickRes: `RUNDLL DESKCP16.DLL,QUICKRES_RUNDLLENTRY`), for games that
-  want 256 colours.
+  want 256 colours;
+- `--wait` follows `START /W` with WAITEXE (`C:\WINDOWS\WAITEXE.EXE /W 5
+  PROGRAM`): a launcher that returns while the game runs on would let the
+  image shut Windows down early. Windows stays until the process ends,
+  then closes and returns to the front-end. Needs an image prepared by a
+  doszer with WAITEXE; on an older one the line is skipped.
 
 An existing `WINDOWS.BAT` is replaced only with `-f`; `-n` shows the
 change.
