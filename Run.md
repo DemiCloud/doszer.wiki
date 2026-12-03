@@ -17,7 +17,7 @@ DOSBox Pure would, with temporary saves. An OS image runs under "Discard".
 Dropping a file on the player window restarts the session with it loaded,
 to look at in the guest. The libretro core can't load content into a
 running session (only DOSBox Pure's standalone build can, `DBPS_OpenContent`
-under `DBP_STANDALONE`), so each drop is a fresh boot of the runtime. An
+under `DBP_STANDALONE`), so each drop is a fresh boot of the runtime, in a new doszer process (the core can't be loaded twice in one). An
 archive's files are laid on D: (or C: under a shell) without what would
 start something by itself: its `AUTOBOOT.DBP` and `DOSBOX.BAT` are left
 out, and for an OS image its `WINDOWS.BAT`, which the image would run and
