@@ -59,6 +59,8 @@ Three tabs (Ctrl+1 to Ctrl+3); the last one shown comes back next time.
   - **Systems**: the shells and images in the system directory (kind,
     size, default, games booting each) and those games need but the folder
     lacks. Make one the default, or prepare a game-ready copy beside it.
+    Right-click > Run boots it with no game; drop a file on its window to
+    look at the file in it ([Run](Run#debugging-a-shell-or-os-image)).
   - **Sources**: folders in `paths.sources`, with size and what the logs
     say (built into which archive, last build failed, or a leftover).
   - **Saves**: DOSBox Pure saves (C:, an OS image's C: and D:), each with
