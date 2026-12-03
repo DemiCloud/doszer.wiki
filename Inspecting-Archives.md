@@ -44,6 +44,18 @@ Hashes are cached in the user cache (`doszer/info/`), keyed by the
 archive's size, mtime, central directory and comment, so any change
 misses. `info`, `lint` and the window share it. It's safe to delete.
 
+## imports
+
+`doszer imports FILE` reads every program in an archive (`.exe`, `.dll`,
+`.ocx`, `.drv`, `.scr`, `.cpl`, `.vxd`) and lists the functions they import,
+grouped by DLL: the list a Windows replacement shell has to provide. A DLL
+the archive carries itself is marked "(in the archive)"; the rest come from
+the system. Imports by ordinal show as `#5`, delay-loaded ones are marked
+in the structured formats. DOS and 16-bit (NE) programs have no imports and
+are left out; a Windows program that can't be read is listed as skipped.
+`--format json` also gives each program's imports, machine and subsystem
+version. Only the archive's own files are read, not its parents'.
+
 ## verify
 
 Checks archives against their embedded manifest and the specification:

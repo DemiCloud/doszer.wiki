@@ -14,7 +14,7 @@ page() {
     convert|child|deps) echo "Parents-and-Dependencies|Parents and dependencies" ;;
     pad) echo "Gamepad-Mappings|Gamepad mappings" ;;
     prepare) echo "SPECIAL" ;;
-    info|verify|lint|env) echo "Inspecting-Archives|Inspecting archives" ;;
+    info|imports|verify|lint|env) echo "Inspecting-Archives|Inspecting archives" ;;
     export) echo "Frontend-Setup#exporting|Frontend setup" ;;
     logs) echo "Logs|Logs" ;;
     config) echo "Configuration|Configuration" ;;

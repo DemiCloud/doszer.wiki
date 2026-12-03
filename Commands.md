@@ -22,6 +22,7 @@ Commands:
   prepare    make a game-ready copy of a Windows shell or OS image
   info       show what an archive or source directory holds
   deps       show what archives need: parents, shell or OS image
+  imports    list the Windows functions an archive's programs import
   verify     check archives against their manifests and the specification
   lint       warn about what makes archives worse without making them wrong
   export     copy archives, with what they need, into a frontend's folders or a ZIP
