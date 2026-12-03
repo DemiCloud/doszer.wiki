@@ -19,6 +19,27 @@ own in the frontend's system directory. `shell` and `os` name it by its
 path there, without extension, so every archive sharing one must use the
 same name.
 
+## What a system provides
+
+doszer judges whether a shell or image runs a game's programs from what it
+declares. A shell holds `RUNTIME.TOML` at its root; an image has
+`<name>.runtime.toml` beside it:
+
+```toml
+name = "Example Shell"
+provides = ["win98", "win95"]
+license = "MIT"
+```
+
+Tags: `dos`, `win31`, `win95`, `win98`, `winme`. `win98` implies `win95`,
+`winme` both; nothing implies `win31`, so list it if the shell runs
+Windows 3.x programs. Other tags are kept, not judged. Lint, the window's
+need badge, the boot menu and the folder a game goes in under a subfolder
+per system (`[layout]`) all read it. Without one, doszer guesses from the
+file name: a shell is Windows 3.x unless its name says 95, 98 or Me.
+A manifest that doesn't parse is ignored. The
+format is [specification §13](Specification).
+
 A CD with both a DOS and a Windows version can use either; the DOS one
 needs nothing extra. `init` picks the model from the programs' headers
 ([Init](Init#boot-model)).
