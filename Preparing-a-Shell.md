@@ -11,6 +11,9 @@ original. Changes:
 
 - adds [RunExit](https://github.com/andshrew/RunExit) (embedded, MIT) as
   `C:\RUNEXIT\RUNEXIT.EXE`, with its licence;
+- adds `RUNTIME.TOML` (provides `win31`, named after the output file) unless the
+  input has one, so lint and the window know what the shell runs
+  ([Boot models](Boot-Models#what-a-system-provides));
 - removes swap files (`386SPART.PAR`, `WIN386.SWP`), `~*.TMP`, and the
   permanent swap file settings in `SYSTEM.INI` (Windows would stop to
   report the missing file);
