@@ -30,7 +30,7 @@ A run's ID is `<session>/<folder>` (`20261127-123432.519/05-build`).
 | `core.log` | The core's own log at every level, written as it goes (the last MiB; `core.log.1` the part before), so what it said just before it died survives |
 | `frame-last.png`, `frame-NNs.png` | `run` only: the last screen, and one every two seconds before it (up to 16 s), `NN` the seconds before the end. A guest that dies leaves its last screens here |
 | `input.log` | `run` only: the last 4000 key and mouse-button events with time and frame number; the core's end of session (`core.log` says whether the core asked to shut down or the window was closed) |
-| `state-last.state.gz`, `state-before.state.gz` | `run` only: the core's save states from the last two 15-second marks before the session ended (gzip), so a death can be approached from a few seconds earlier. Not kept if the core refuses or a state is over 256 MiB; `core.log` says so |
+| `state-last.state.gz`, `state-before.state.gz` | `run` only: the core's save states from the last two 15-second marks before the session ended (gzip), so a death can be approached from a few seconds earlier. Not kept if the core refuses or a state is over 256 MiB; `core.log` says so. Resume one with `doszer run --state FILE ARCHIVE.dosz` (the same archive, core and options; `--no-saves` for a clean start) |
 | `core.txt` | Where the core was loaded (Windows: its base address; Linux: its `/proc/self/maps` lines), its size, the content and the core options, to turn a crash address into an offset in the core |
 | `*.before`, `*.after` | The source's `DOSZ.TOML` and `WINDOWS.BAT` before and after the run |
 | `DOSZ.TOML.archive` | The manifest embedded in the archive written |
