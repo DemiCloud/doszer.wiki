@@ -23,8 +23,11 @@ A run's ID is `<session>/<folder>` (`20261127-123432.519/05-build`).
 
 | File | Holds |
 |---|---|
-| `report.json` | Command line, working directory, doszer/DOSBox Pure/redumper versions, every setting and its source, steps and timings, choices doszer made and why, warnings, result (`ok`, `failed`, `interrupted`), and per command: files collected, trimmed, flattened, rewritten, discs and their Redump match, the archive written with every entry (build, repack, set, convert, child); files added, changed, deleted and the folder chosen (install); track hashes and Redump match (dump) |
+| `report.json` | Command line, working directory, doszer/DOSBox Pure/redumper versions, every setting and its source, steps and timings, choices doszer made and why, warnings, result (`ok`, `failed`, `interrupted`, `crashed`), and per command: files collected, trimmed, flattened, rewritten, discs and their Redump match, the archive written with every entry (build, repack, set, convert, child); files added, changed, deleted and the folder chosen (install); track hashes and Redump match (dump) |
 | `transcript.log` | Everything printed, timestamped (`out`, `err`), plus steps (`step`), choices (`why`) and detail the terminal hides (`log`) |
+| `crash.log` | Only after a crash: the Go runtime's report of the fatal error (a native fault in the DOSBox Pure core, an unrecovered panic) with every goroutine's stack and, on Windows, the exception code, address and registers. The run shows as `crashed`; a panic on the main goroutine is saved here too |
+| `core.log` | The core's own log at every level, written as it goes (the last MiB; `core.log.1` the part before), so what it said just before it died survives |
+| `core.txt` | Where the core was loaded (Windows: its base address; Linux: its `/proc/self/maps` lines), its size, the content and the core options, to turn a crash address into an offset in the core |
 | `*.before`, `*.after` | The source's `DOSZ.TOML` and `WINDOWS.BAT` before and after the run |
 | `DOSZ.TOML.archive` | The manifest embedded in the archive written |
 | `redumper.log` | redumper's own log |
