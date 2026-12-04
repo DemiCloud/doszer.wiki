@@ -28,9 +28,10 @@ A run's ID is `<session>/<folder>` (`20261127-123432.519/05-build`).
 | `transcript.log` | Everything printed, timestamped (`out`, `err`), plus steps (`step`), choices (`why`) and detail the terminal hides (`log`) |
 | `crash.log` | Only after a crash: the Go runtime's report of the fatal error (a native fault in the DOSBox Pure core, an unrecovered panic) with every goroutine's stack and, on Windows, the exception code, address and registers. The run shows as `crashed`; a panic on the main goroutine is saved here too |
 | `core.log` | The core's own log at every level, written as it goes (the last MiB; `core.log.1` the part before), so what it said just before it died survives |
-| `frame-last.png`, `frame-NNs.png` | `run` only: the last screen, and one every two seconds before it (up to 16 s), `NN` the seconds before the end. A guest that dies leaves its last screens here |
+| `frame-last.png`, `frame-NNs.png` | `run` only: the last screen, and one every two seconds before it (up to 16 s; a screen that hasn't changed is kept once), `NN` the seconds before the end. A guest that dies leaves its last screens here |
 | `input.log` | `run` only: the last 4000 key and mouse-button events with time and frame number; the core's end of session (`core.log` says whether the core asked to shut down or the window was closed) |
 | `state-last.state.gz`, `state-before.state.gz` | `run` only: the core's save states from the last two 15-second marks before the session ended (gzip), so a death can be approached from a few seconds earlier. Not kept if the core refuses or a state is over 256 MiB; `core.log` says so. Resume one with `doszer run --state FILE ARCHIVE.dosz` (the same archive, core and options; `--no-saves` for a clean start) |
+| `state-kept-N.state.gz` | `run` only: states kept by hand with Ctrl+F7 (the newest four), for a bug a few steps from a known place |
 | `core.txt` | Where the core was loaded (Windows: its base address; Linux: its `/proc/self/maps` lines), its size, the content and the core options, to turn a crash address into an offset in the core |
 | `*.before`, `*.after` | The source's `DOSZ.TOML` and `WINDOWS.BAT` before and after the run |
 | `DOSZ.TOML.archive` | The manifest embedded in the archive written |
