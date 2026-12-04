@@ -1,7 +1,8 @@
 Once doszer is set up (a config file exists), every command that makes or
 changes something records its run under `logs/` in the state directory:
 `dump`, `init`, `build`, `install`, `start` and `child` with a program,
-`repack`, `convert`, `set`, `prepare` and `export`. Dry runs aren't
+`repack`, `convert`, `set`, `prepare`, `export` and `run` (a session that
+crashes leaves its report here). Dry runs aren't
 recorded; `--no-log` skips one.
 
 Runs are grouped by session: the commands one of the window's flows ran,
