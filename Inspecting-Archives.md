@@ -82,6 +82,7 @@ exits 0.
 | `audio` | CD audio in WAV the manifest didn't ask for |
 | `chain` | A parent, shell or OS image is missing |
 | `os` | Its programs need a newer Windows than the image it boots (by the image's name) |
+| `imports` | Its programs import functions from a library the booted shell carries (`SYSTEM/KERNEL32.DLL`, say) that the shell's copy doesn't export. Libraries the archive bundles, ones the shell lacks and delay-loaded imports aren't judged; OS images aren't read (cached) |
 | `type` | A `.dosz` used as a parent with no programs, or a `.dosp` nothing uses |
 | `start` | No program to start: DOSBox Pure's start menu opens |
 | `pad` | Port 1 rebinds `l3` without binding `menu`; wheel items nothing opens; a `wheel` with no items; keyboard bindings without labels |
