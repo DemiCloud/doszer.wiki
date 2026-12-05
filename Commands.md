@@ -330,6 +330,7 @@ Options:
       --reg FILE          os: import FILE, a REGEDIT4 file (repeatable)
       --no-reg            os: no black desktop, and no boot to import settings
       --provides TAGS     os: write a runtime manifest listing TAGS (win95,win98)
+      --runtime-version V version to record (default: read from the system files)
   -n, --dry-run           print the changes without writing OUTPUT
   -f, --force             overwrite OUTPUT
       --no-log            don't record this run in the logs

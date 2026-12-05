@@ -13,7 +13,8 @@ original. Changes:
   `C:\RUNEXIT\RUNEXIT.EXE`, with its licence;
 - adds `RUNTIME.TOML` (provides `win31`, named after the output file) unless the
   input has one, so lint and the window know what the shell runs
-  ([Boot models](Boot-Models#what-a-system-provides));
+  ([Boot models](Boot-Models#what-a-system-provides)); its `version` is
+  read from `KRNL386.EXE` (`--runtime-version V` overrides);
 - removes swap files (`386SPART.PAR`, `WIN386.SWP`), `~*.TMP`, and the
   permanent swap file settings in `SYSTEM.INI` (Windows would stop to
   report the missing file);

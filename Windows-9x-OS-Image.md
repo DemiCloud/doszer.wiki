@@ -48,7 +48,11 @@ original.
 `--provides win98,win95` writes `<output name>.runtime.toml` beside the
 image, declaring what it runs (lint and the window read it; see [Boot
 models](Boot-Models#what-a-system-provides)). Nothing in an image tells 95,
-98 and Me apart, so doszer doesn't guess.
+98 and Me apart, so doszer doesn't guess which you mean.
+
+It also records `version`, read from the version resource of
+`WINDOWS\SYSTEM\KERNEL32.DLL` (`4.10.2222` is 98 SE). `--runtime-version V`
+sets it instead, for an image without one. Spec §13.1.
 
 ## STARTRUN.VBS
 
