@@ -147,6 +147,8 @@ Usage: doszer build [options] SOURCE [OUTPUT.dosz]
 
 Options:
   -n, --dry-run           print the build plan without writing an archive
+      --embed             include the shell's files instead of naming the shell
+      --embed-private     embed a shell that is not redistributable (noted in the archive)
       --flatten           collapse single-folder chains, recording it in the manifest
       --name NAME         override the manifest's effective name
       --ogg-quality N     Ogg Vorbis quality, -1 to 10 (default: build.ogg_quality, else 6)
@@ -227,6 +229,8 @@ Usage: doszer repack [options] INPUT.dosz [OUTPUT.dosz]
 Options:
       --add PATH=FILE     add FILE to the archive as PATH, replacing any (repeatable)
   -n, --dry-run           print the rebuild plan without writing an archive
+      --embed             include the shell's files instead of naming the shell
+      --embed-private     embed a shell that is not redistributable (noted in the archive)
       --flatten           collapse single-folder chains, recording it in the manifest
       --manifest FILE     use this manifest instead of the archive's embedded one
       --ogg-quality N     Ogg Vorbis quality, -1 to 10 (default: build.ogg_quality, else 6)

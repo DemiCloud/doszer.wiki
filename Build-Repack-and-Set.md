@@ -62,6 +62,21 @@ in the archive's manifest: `flatten = true`, the suggested rewrites, and
 `C:\DYNAMIX\BAKCD` becomes `C:\BAKCD`, and `directory = \DYNAMIX\BAKCD` in
 its `RESOURCE.CFG` with it. The window flattens by default.
 
+## Embedding a shell
+
+`--embed` (on `build` and `repack`) merges the shell an archive names into
+the archive, copies its `RUNTIME.TOML`, and replaces `shell` with
+`exec = C:\WINDOWS.BAT` (or the shell's own `AUTOEXEC.BAT`,
+`WINDOWS\WIN.COM`). The result is a plain archive: it needs no shell in
+the system directory, and repacking it changes nothing further. Never
+default; the window has an "Embed shell" checkbox when adding a game and
+in the editor.
+
+A shell is embedded only if its `RUNTIME.TOML` says `redistributable =
+true`. `--embed-private` overrides that for your own use and writes a
+"do not distribute" note into the archive comment, which repacks keep. The
+shell is looked up as `NAME.dosz` in the system directory. Spec §13.2.
+
 ## set
 
 ```sh
