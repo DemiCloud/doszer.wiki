@@ -36,7 +36,7 @@ Tags: `dos`, `win31`, `win95`, `win98`, `winme`. `win98` implies `win95`,
 Windows 3.x programs. Other tags are kept, not judged. Lint, the window's
 need badge, the boot menu and the folder a game goes in under a subfolder
 per system (`[layout]`) all read it. Without one, doszer guesses from the
-file name: a shell is Windows 3.x unless its name says 95, 98 or Me.
+file name: a name that says 3.1, 95, 98 or Me counts, any other is not assumed to be any Windows.
 A manifest that doesn't parse is ignored. The
 format is [specification §13](Specification).
 

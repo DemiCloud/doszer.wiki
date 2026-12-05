@@ -78,9 +78,10 @@ nothing else does:
   itself. The window lists archives at any depth below it.
 - `true` (the RetroDECK setup): in a subfolder per system, named by
   `layout.dos`, `layout.windows3x` and `layout.windows9x` (ES-DE's names
-  by default; two systems may share one). A game's system comes from its
-  manifest: `boot.shell` is Windows 3.x unless its name says 9x,
-  `boot.os` Windows 9x unless its name says 3.x, neither DOS. `make` and
+  by default; two systems may share one). A game's system comes from what its
+  shell or OS image provides (its runtime manifest, else a Windows version
+  in its name): 3.x or 9x; no runtime, or one that provides no Windows,
+  goes in `layout.dos`. `make` and
   the window's Import a disc and Build a folder build into it (created
   when needed), so the folder is known only after `init` has chosen the
   boot model; the window lists only these subfolders.

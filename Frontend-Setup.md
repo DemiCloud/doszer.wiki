@@ -27,7 +27,7 @@ A layout names those folders under a root:
 
 | Layout | ROMs | BIOS | Saves | Found from |
 |---|---|---|---|---|
-| `retrodeck` | `roms/dos`, `roms/windows3x`, `roms/windows9x` (ES-DE's: DOS, a 3.x shell or image, a 9x image or one whose name doesn't tell) | `bios` | `saves/<system>` | `retrodeck.json` |
+| `retrodeck` | `roms/dos`, `roms/windows3x`, `roms/windows9x` (ES-DE's: no runtime or no Windows, a 3.x runtime, a 9x runtime) | `bios` | `saves/<system>` | `retrodeck.json` |
 | `plain` | `roms` | `bios` | `saves` | |
 
 The destination is `--dir` (a folder holding the layout's ROM and BIOS
