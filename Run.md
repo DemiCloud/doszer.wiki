@@ -8,6 +8,13 @@ written, and only the archive's own D: changes are kept.
 `midi=mt32`; the `dosbox_pure_` prefix is optional; keys are in DOSBox
 Pure's `core_options.h`). §12's options can't be changed.
 
+`--option diag=true` is doszer's own: the core it embeds (carrying
+`patches/dosbox-pure/`) then keeps a ring of real-mode events (CR0 changes,
+far jumps to the BIOS area) and dumps it, with registers and the bytes at the
+last real-mode address, when a BIOS reboot, keyboard-controller reset or APM
+poweroff happens. Lines are tagged `[DOSZER DIAG]` in `core.log`. Reboots
+are logged without it.
+
 ## Debugging a shell or OS image
 
 `doszer run --shell NAME` or `--os NAME` boots a shell or OS image from the

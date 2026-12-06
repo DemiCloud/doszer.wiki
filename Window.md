@@ -78,7 +78,9 @@ Deleting a game offers its saves (unticked) and its source folder
 
 Right-click a game:
 
-- **Play**, **Play without saves** (`run --no-saves`)
+- **Play**, **Play without saves** (`run --no-saves`), **Play (advanced)**:
+  core options for one run (`run --option`), and *Log core events*
+  (`--option diag=true`, see [Run](Run))
 - **Info**: `doszer info` laid out, linking each disc's Redump page and
   the game's MobyGames, PCGamingWiki and IGDB pages
 - **Edit**: a form over the embedded manifest: name; boot (DOS, Windows
