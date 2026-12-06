@@ -13,7 +13,17 @@ Pure's `core_options.h`). §12's options can't be changed.
 far jumps to the BIOS area) and dumps it, with registers and the bytes at the
 last real-mode address, when a BIOS reboot, keyboard-controller reset or APM
 poweroff happens. Lines are tagged `[DOSZER DIAG]` in `core.log`. Reboots
-are logged without it.
+are logged without it. On Windows it also logs a crash report to `core.log`
+when the core faults natively: guest CS:EIP, which dynrec block holds the
+fault address (live, cleared or being rewritten) and the last 16 blocks the
+run loop entered (blocks reached by direct links are not seen). The guest can
+write debug text to I/O port 0xE9 (one line per newline, logged as
+`guest: ...`), which survives a crash.
+
+`--option diag_flush=true` drops the dynrec code cache after every TLB clear
+(CR3 writes, paging changes); `--option diag_nolink=true` stops blocks from
+linking directly. Both test the stale-block theory without touching guest
+behaviour; both are slow.
 
 ## Debugging a shell or OS image
 
