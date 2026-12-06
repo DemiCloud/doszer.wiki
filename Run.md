@@ -26,8 +26,8 @@ linking directly. Both test the stale-block theory without touching guest
 behaviour; both are slow.
 
 `--option diag_ivt=true` logs every write to physical 0x0-0x3FF (the interrupt
-vector table) as `ivt write: [addr] old -> new (vector NN) by CS:EIP`, first
-400 only. Writes by the emulated DOS and BIOS show the guest CS:EIP that called
+vector table) as `ivt write: [addr] old -> new (vector NN) by CS:EIP`: only
+changed values, once per address, writer and value, first 4000. Writes by the emulated DOS and BIOS show the guest CS:EIP that called
 them. In the dynamic core EIP is that of the running block's start; add
 `--option cpu_core=normal` for the exact instruction. With paging on it
 watches physical page 0, not linear.
