@@ -98,7 +98,7 @@ Right-click a game:
 - **Saves**, **Tools** (Dependencies, Verify, Lint, Build log, Repack,
   Export, Convert to parent; Advanced: `WINDOWS.BAT` or `DOSZ.TOML` as
   text)
-- **Change**: Parent, or Boots (DOS, each shell, each image). Same-model
+- **Change**: Parent, or Runtime (None, each shell, each image). Same-model
   changes apply at once; another model opens Edit. Systems too old for
   the game's programs are greyed.
 - **Show in folder**, **Delete**

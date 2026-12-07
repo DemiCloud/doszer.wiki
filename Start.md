@@ -10,10 +10,10 @@ path in the source):
 | Model | Writes |
 |---|---|
 | Plain | `boot.exec`, the 8.3 path on C: |
-| Shell | a root `WINDOWS.BAT` starting Windows with RunExit and the program, 8.3 paths ([Preparing a shell](Preparing-a-Shell)) |
-| OS image | a `WINDOWS.BAT` (spec §12) that changes to the program's folder on D: and runs `START /W` on it, long names quoted |
+| Shell (Windows 3.x) | a root `WINDOWS.BAT` starting Windows with RunExit and the program, 8.3 paths ([Preparing a shell](Preparing-a-Shell)) |
+| Shell providing Windows 9x, image | a `WINDOWS.BAT` (spec §12) that changes to the program's folder on D: and runs `START /W` on it, long names quoted |
 
-For an OS image:
+For an image or a shell providing Windows 9x (its runtime manifest says so):
 
 - an `INSTALL.REG` in the program's folder or one above (from `install`)
   is restored first with `REGEDIT /S`;
