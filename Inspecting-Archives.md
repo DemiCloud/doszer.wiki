@@ -3,7 +3,7 @@
 ## info
 
 An archive's size, two SHA-256 hashes, then its name, boot model, parent
-chain, programs, compression, discs, gamepad files, what a shell provides (`RUNTIME.TOML`), `notes` and archive
+chain, programs, compression, discs, gamepad files, `[machine]` settings, what a shell provides and needs (`RUNTIME.TOML`), `notes` and archive
 comment.
 
 | Hash | Covers | Changed by |
