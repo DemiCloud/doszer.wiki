@@ -40,6 +40,12 @@ file name: a name that says 3.1, 95, 98 or Me counts, any other is not assumed t
 A manifest that doesn't parse is ignored. The
 format is [specification §13](Specification).
 
+A `[machine]` table (same keys as [DOSZ.TOML](Manifest#machine)) sets what
+the runtime needs, e.g. `mem_size = 65536`. `doszer build` copies it into
+the archive's manifest and `DOS.YML` for a game that names or embeds the
+runtime; keys the game's own `[machine]` sets win. The runtime is read
+from the system directory at build time; repack and `set` don't re-read it.
+
 A CD with both a DOS and a Windows version can use either; the DOS one
 needs nothing extra. `init` picks the model from the programs' headers
 ([Init](Init#boot-model)).
