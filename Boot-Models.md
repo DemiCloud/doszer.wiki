@@ -41,10 +41,11 @@ A manifest that doesn't parse is ignored. The
 format is [specification §13](Specification).
 
 A `[machine]` table (same keys as [DOSZ.TOML](Machine-Settings)) sets what
-the runtime needs, e.g. `mem_size = 65536`. `doszer build` copies it into
-the archive's manifest and `DOS.YML` for a game that names or embeds the
-runtime; keys the game's own `[machine]` sets win. The runtime is read
-from the system directory at build time; repack and `set` don't re-read it.
+the runtime needs, e.g. `mem_size = 65536`. `doszer build` and `repack`
+write it into the archive's `DOS.YML` for a game that names or embeds the
+runtime; keys the game's own `[machine]` sets win. The archive's manifest
+keeps only the game's own `[machine]`, so a changed runtime reaches the
+game on the next repack. The runtime is read from the system directory.
 
 A CD with both a DOS and a Windows version can use either; the DOS one
 needs nothing extra. `init` picks the model from the programs' headers
