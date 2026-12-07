@@ -3,7 +3,7 @@
 ## info
 
 An archive's size, two SHA-256 hashes, then its name, boot model, parent
-chain, programs, compression, discs, gamepad files, VM settings one per line, resolved and marked `[Manual]`, `[Auto]` or `[Default]`, what a shell provides and needs (`RUNTIME.TOML`), `notes` and archive
+chain, programs, compression, discs, gamepad files, VM settings one per line, resolved and marked `[Manual]`, `[DOS.YML]` (set there, as by a runtime), `[Auto]` or `[Default]`, what a shell provides and needs (`RUNTIME.TOML`), `notes` and archive
 comment.
 
 | Hash | Covers | Changed by |
