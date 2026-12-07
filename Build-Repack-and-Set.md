@@ -87,7 +87,14 @@ files the archive still has exactly as that shell does (a file you changed
 stays), drops `RUNTIME.TOML` and names the shell. `repack --shell NAME`
 names another shell in its place; with `--embed` it embeds that one, which
 swaps the static runtime. If the archive's runtime is not in the system
-directory, its files can't be told from the game's and repack stops.
+directory, its files can't be told from the game's and `--unembed` stops;
+with `--shell NAME` (an upgrade, once the system directory holds a newer
+version) the files at NAME's paths are replaced whether changed or not.
+
+In the window, Edit opens a static archive as its shell, with "Embed shell"
+checked and the runtime versions shown beside it. Uncheck it and save to
+link the shell again; pick a newer shell and keep it checked to upgrade.
+Info shows the runtime's version, in the archive or linked.
 
 ## set
 
