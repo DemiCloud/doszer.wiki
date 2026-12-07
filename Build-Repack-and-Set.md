@@ -77,6 +77,18 @@ true`. `--embed-private` overrides that for your own use and writes a
 "do not distribute" note into the archive comment, which repacks keep. The
 shell is looked up as `NAME.dosz` in the system directory. Spec §13.2.
 
+An archive that holds a runtime is called static: the game list and the
+player's status bar show it as `Cork 1.2 (static)` (name and `version` from
+its `RUNTIME.TOML`), and `info` shows the same under "Provides".
+
+`repack --unembed` makes it dynamic again: it finds the shell in the system
+directory whose `RUNTIME.TOML` has the same name and version, removes the
+files the archive still has exactly as that shell does (a file you changed
+stays), drops `RUNTIME.TOML` and names the shell. `repack --shell NAME`
+names another shell in its place; with `--embed` it embeds that one, which
+swaps the static runtime. If the archive's runtime is not in the system
+directory, its files can't be told from the game's and repack stops.
+
 ## set
 
 ```sh

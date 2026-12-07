@@ -234,7 +234,9 @@ Options:
       --flatten           collapse single-folder chains, recording it in the manifest
       --manifest FILE     use this manifest instead of the archive's embedded one
       --ogg-quality N     Ogg Vorbis quality, -1 to 10 (default: build.ogg_quality, else 6)
+      --shell NAME        use this shell instead of the runtime the archive contains
       --strict            fail on any warning
+      --unembed           take out the runtime the archive contains, naming its shell
       --no-log            don't record this run in the logs
       --format FMT        output: fancy, plain (default: fancy on a terminal)
   -h, --help              show this help
