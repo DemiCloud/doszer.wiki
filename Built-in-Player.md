@@ -24,7 +24,7 @@ WSLg under WSL) and windows/amd64 (SDL bundled).
 Along the window's bottom, hidden in fullscreen: Running, Paused or
 Fast-forward; frames run a second and the speed against the core's own
 rate; the disc in the drive, when there are several; the mouse; the
-CPU and RAM (the core options, over the archive's `DOS.YML`; a parent's is not read), the game's resolution and the core's version. The window is opened that much
+CPU and RAM (read from the core; shown as `actual ≠ configured` when they differ from the core options and the archive's `DOS.YML`; a parent's is not read. A stock core lacks the readout and the configured values are shown), the game's resolution and the core's version. The window is opened that much
 taller, so the game keeps its whole-pixel scale.
 
 While Alt+F12 is held the core is told it is fast-forwarding, as
