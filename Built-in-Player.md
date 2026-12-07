@@ -18,6 +18,12 @@ WSLg under WSL) and windows/amd64 (SDL bundled).
   sort-by-content-directory (`roms/dos/Game.dosz` saves in `saves/dos`),
   so `run` and RetroDECK continue each other's games. Otherwise, and
   always for `install`, `doszer/saves` in the user cache.
+  Each game's saves go in their own folder, `Game [0123456789ab]`: the
+  archive's name and the first 12 hex digits of its content hash
+  (`doszer info`), which ignores `DOSZ.TOML`. The folder is found by the
+  hash, so a manifest edit or a rename keeps the saves and a changed file
+  starts fresh. RetroDECK's folder stays flat, as RetroArch reads it.
+  Saves from before this stay where they are.
 
 ## Status bar
 
