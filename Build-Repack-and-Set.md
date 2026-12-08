@@ -81,15 +81,17 @@ An archive that holds a runtime is called static: the game list and the
 player's status bar show it as `Cork 1.2 (static)` (name and `version` from
 its `RUNTIME.TOML`), and `info` shows the same under "Provides".
 
-`repack --unembed` makes it dynamic again: it finds the shell in the system
-directory whose `RUNTIME.TOML` has the same name and version, removes the
-files the archive still has exactly as that shell does (a file you changed
-stays), drops `RUNTIME.TOML` and names the shell. `repack --shell NAME`
-names another shell in its place; with `--embed` it embeds that one, which
-swaps the static runtime. If the archive's runtime is not in the system
-directory, its files can't be told from the game's and `--unembed` stops;
-with `--shell NAME` (an upgrade, once the system directory holds a newer
-version) the files at NAME's paths are replaced whether changed or not.
+Embedding appends a `[[files]]` table to the archive's `RUNTIME.TOML` for
+each file it added: path, size and CRC-32. `repack --unembed` makes the
+archive dynamic again: it removes the listed files that are still as listed
+(a file you changed, or one the list doesn't name, stays), drops
+`RUNTIME.TOML` and names the shell, found in the system directory by the
+name and version in `RUNTIME.TOML`. `repack --shell NAME` names another
+shell in its place; with `--embed` it embeds that one, which swaps the
+static runtime. If the archive's shell is not in the system directory,
+`--unembed` can't name it and stops; `--shell NAME` (an upgrade, once the
+system directory holds a newer version) names it, and the files at NAME's
+paths are replaced whether changed or not.
 
 `repack --remove PATH` (repeatable) leaves out a file or a folder and
 everything under it. It cleans up an archive that names a shell but still
