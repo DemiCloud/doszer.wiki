@@ -91,6 +91,11 @@ directory, its files can't be told from the game's and `--unembed` stops;
 with `--shell NAME` (an upgrade, once the system directory holds a newer
 version) the files at NAME's paths are replaced whether changed or not.
 
+`repack --remove PATH` (repeatable) leaves out a file or a folder and
+everything under it. It cleans up an archive that names a shell but still
+holds the runtime's files with no `RUNTIME.TOML`: those files win over the
+shell's, so `--remove CORK` lets the system copy through.
+
 In the window, Edit opens a static archive as its shell, with "Embed shell"
 checked and the runtime versions shown beside it. Uncheck it and save to
 link the shell again; pick a newer shell and keep it checked to upgrade.
