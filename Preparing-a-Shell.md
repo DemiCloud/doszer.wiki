@@ -49,3 +49,18 @@ WIN C:\GAME\GAME.EXE
 other options. PRESSKEY is 32-bit and doesn't run under Windows 3.x; use
 `[boot] input` to get past a launcher ([Windows 9x OS
 image](Windows-9x-OS-Image#getting-past-a-launcher)).
+
+## Long names
+
+DOSBox Pure's DOS has no long-name API. A runtime that sets
+`longnames = "cork-1"` in `RUNTIME.TOML` (spec §13.4) gets every file in the
+archive renamed to a hashed 8.3 name, plus `CORK/NAMES.MAP` mapping each back.
+The names come from cork-pack's `namemap` package.
+
+- Applies to `build` and `repack`, for an embedded or a named runtime.
+- The manifest keeps long names; only archive entries are renamed.
+- Repack restores long names from an existing map first, so output is
+  byte-identical.
+- Paths DOS reads itself (`exec`, batch files) should already be 8.3.
+- Root `DOSZ.TOML`, `RUNTIME.TOML` and other §6.8 files, and the runtime's own
+  files, are not renamed.
