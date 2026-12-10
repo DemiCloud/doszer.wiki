@@ -108,6 +108,19 @@ expect  = "<sha-256>"
 
 The result is hashed over the captured files (path and content, not dates),
 after `layout.trim`. Without `expect`, `install` prints the hash; with it, a
-mismatch fails and writes nothing. Status: experimental. Not yet working
-end to end: DOSBox Pure showed its start menu instead of running an
-`AUTOBOOT.DBP` that names a program on the disc (D:).
+mismatch fails and writes nothing. Status: experimental.
+
+Under the plain model the session runs `exec` from a generated
+`DOSZINST.BAT` on C: (named by `AUTOBOOT.DBP`) that ends with `EXIT`:
+DOSBox Pure keeps `AUTOBOOT.DBP`'s program only if it exists when the file is
+read, before a disc image is mounted as D:, and closes the session itself
+only after an `AUTOBOOT.DBP` program (otherwise it waits for a key, as it
+also does when the program ends within half a second of real time).
+
+Finding `input`: `DOSZER_PROBE_SOURCE`/`DOSZER_PROBE_OUT` with
+`TestProbeSession` write the session archive; `TestProbe` in
+`internal/libretro` plays it headless and saves a PNG every
+`DOSZER_PROBE_EVERY` frames, with `DOSZER_PROBE_KEYS` (e.g. `300:c,enter`)
+to try keys by frame. `examples/hocus-pocus` is an installer verified this
+way: five runs gave the same hash. That installer never reads the clock, so
+clock-dependent output is not covered.
