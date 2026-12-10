@@ -90,3 +90,24 @@ what the archive's untouched C: would lack:
 
 Changes are detected by size or mtime. The content must not have its own
 `.pure.zip` layered over it, or parents.
+
+## Unattended
+
+With an `[install]` table (spec 5.14), `install` and `make --install` run
+the installer hidden, with no window: `exec` starts it, `input` types its
+keys, and the run fails after `timeout` seconds if it hasn't ended.
+
+```toml
+[install]
+exec    = 'D:\SETUP.EXE'
+input   = '(wait:3000)(enter)'
+timeout = 120
+media   = ["disc1"]
+expect  = "<sha-256>"
+```
+
+The result is hashed over the captured files (path and content, not dates),
+after `layout.trim`. Without `expect`, `install` prints the hash; with it, a
+mismatch fails and writes nothing. Status: experimental. Not yet working
+end to end: DOSBox Pure showed its start menu instead of running an
+`AUTOBOOT.DBP` that names a program on the disc (D:).
