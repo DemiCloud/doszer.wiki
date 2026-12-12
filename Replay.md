@@ -43,12 +43,12 @@ through to `replay`; `--boot` and the other `make` options apply as usual.
 `--from` gives the discs here; without it, a terminal asks for them. `--cork`
 excludes `--drive`, `--floppy` and `--install`.
 
-A tree of Win32 programs needs no Windows install. `init` takes an OS image
-from the system directory (named like "Windows 98", or `--os`) when there
-is one; otherwise a shell that provides Windows 9x, such as Cork, runs the
-game. With neither, `make --cork` stops before building and names the
-directory it looked in and `--os`; an archive that cannot boot Windows is
-never written. `--boot dos` or `--boot shell` skips the check.
+A tree of Win32 programs needs no Windows install. A shell in the system
+directory that provides Windows 9x, such as Cork, runs the game. `--os`
+(or `--boot os`) names an OS image instead, and an image is used when no such
+shell exists. With neither, `make --cork` stops before building and names
+the directory it looked in and `--os`; an archive that cannot boot Windows
+is never written. `--boot dos` or `--boot shell` skips the check.
 
 Cork matches paths case-insensitively (ASCII only) and keeps the case of
 each file's `to`; `[meta] start` may spell the path differently. `make`

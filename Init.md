@@ -31,7 +31,7 @@ else.
 | DOS only | Plain |
 | DOS and Windows | Plain (the DOS version); `--shell`/`--os` pick Windows |
 | Windows 3.x | Shell |
-| Windows 95/98 | OS image |
+| Windows 95/98 | A shell that provides Windows 9x (Cork), else an OS image |
 
 The shell or image is `defaults.shell`/`defaults.os` if set, else the
 first of these found in the system directory, at any depth:
@@ -40,6 +40,10 @@ first of these found in the system directory, at any depth:
 - **Image**: `Windows 98 (games)`, `Windows 98`, `Win98`, `Windows 98 SE`,
   `Win98SE`, then, if nothing needs 98, `Windows 95 (games)`,
   `Windows 95`, `Win95`
+
+For Windows 95/98 programs a shell in the system directory whose runtime
+provides Windows 9x comes first, with no `defaults.os` needed; `--os` or
+`--boot os` picks an image instead.
 
 A configured name is used whether or not it exists here, since the archive
 may be played elsewhere. `--boot dos|shell|os` forces the model and still
