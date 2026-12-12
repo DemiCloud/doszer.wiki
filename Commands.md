@@ -192,7 +192,7 @@ Usage: doszer replay [options] MANIFEST OUT
 
 Options:
       --component NAME    component to install (repeatable; default: the manifest's)
-  -d, --disc FILE         ISO image of the next disc, disc 1 first (repeatable)
+  -d, --disc FILE         ISO or CUE of the next disc, disc 1 first (repeatable)
       --set NAME=VALUE    placeholder value (repeatable)
       --format FMT        output: fancy, plain (default: fancy on a terminal)
   -h, --help              show this help

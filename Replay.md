@@ -29,6 +29,6 @@ on any failure the stage is removed. OUT must not exist.
 
 ## Limits
 
-Discs must be plain ISO images (2048-byte sectors); BIN/CUE is not read yet.
-Extractors for loose files and CAB (stored, MSZIP, LZX) work; InstallShield
+Discs are ISO images or CUE sheets (the first data track is read; audio
+tracks are ignored). Runs are logged like other commands. Extractors for loose files and CAB (stored, MSZIP, LZX) work; InstallShield
 and Inno Setup archives, and cabinet sets spanning several files, do not.
