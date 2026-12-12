@@ -151,6 +151,11 @@ the defaults, shown greyed.
    Finally pick the start program (`doszer start`), and Build runs `start
    SOURCE PROGRAM` and `build`. The new archive is selected.
 
+**Cork manifest** as the source takes a Cork manifest and the discs'
+image files. The next page asks for the name, the games folder, the
+components to install and the manifest's placeholders (its serials, say).
+Build runs `doszer make --cork`: no Windows install and no setup to run.
+
 Without installing, the game boots DOSBox Pure's start menu (or Windows)
 and runs from its disc.
 
