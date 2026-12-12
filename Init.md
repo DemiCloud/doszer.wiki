@@ -42,8 +42,8 @@ first of these found in the system directory, at any depth:
   `Windows 95`, `Win95`
 
 For Windows 95/98 programs a shell in the system directory whose runtime
-provides Windows 9x comes first, with no `defaults.os` needed; `--os` or
-`--boot os` picks an image instead.
+provides Windows 9x comes first, with no `defaults.os` needed; `--os`
+picks an image instead; `--boot os` still prefers the shell.
 
 A configured name is used whether or not it exists here, since the archive
 may be played elsewhere. `--boot dos|shell|os` forces the model and still

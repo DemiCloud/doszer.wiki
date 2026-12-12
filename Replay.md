@@ -45,8 +45,9 @@ excludes `--drive`, `--floppy` and `--install`.
 
 A tree of Win32 programs needs no Windows install. A shell in the system
 directory that provides Windows 9x, such as Cork, runs the game. `--os`
-(or `--boot os`) names an OS image instead, and an image is used when no such
-shell exists. With neither, `make --cork` stops before building and names
+names an OS image instead, and an image is used when no such shell exists.
+A start program that is Win32 makes the game Windows even when the tree also
+holds DOS programs. With neither, `make --cork` stops before building and names
 the directory it looked in and `--os`; an archive that cannot boot Windows
 is never written. `--boot dos` or `--boot shell` skips the check.
 
