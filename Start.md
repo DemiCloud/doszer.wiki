@@ -16,7 +16,8 @@ path in the source):
 For an image or a shell providing Windows 9x (its runtime manifest says so):
 
 - an `INSTALL.REG` in the program's folder or one above (from `install`)
-  is restored first with `REGEDIT /S`;
+  is restored first with `REGEDIT /S` (an image runs `C:\WINDOWS\REGEDIT.EXE`;
+  Cork's START takes only the bare name, so a Cork shell gets that);
 - `--display 640x480x8` switches Windows 98's mode first, with no restart
   (QuickRes: `RUNDLL DESKCP16.DLL,QUICKRES_RUNDLLENTRY`), for games that
   want 256 colours;
