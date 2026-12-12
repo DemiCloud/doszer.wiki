@@ -109,6 +109,7 @@ Options:
       --floppy DRIVE      dump the floppy disk in DRIVE
       --from FILE         import a disc or floppy image or a game's archive (repeatable, one per disc)
       --install           run the game's setup in DOSBox Pure first
+      --os PATH           OS image for Windows 9x, in the system directory, without extension
       --set NAME=VALUE    --cork: placeholder value (repeatable)
       --start PROGRAM     program the game starts with (default: asked, else the likely one)
       --rom-dir DIR       archive directory (default: paths.roms, else ./roms, else RetroDECK's)
