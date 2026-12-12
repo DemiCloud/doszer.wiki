@@ -10,6 +10,7 @@
 - [Dumping discs](Dumping-Discs)
 - [Init](Init)
 - [Install](Install)
+- [Replay](Replay)
 - [Start](Start)
 - [Build, repack, set](Build-Repack-and-Set)
 - [Media conversion](Media-Conversion)

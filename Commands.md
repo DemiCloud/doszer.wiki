@@ -11,6 +11,7 @@ Commands:
   init       write a commented DOSZ.TOML into a source directory
   build      build an archive from a source directory
   install    run an installer and extract the result into a source
+  replay     install from discs by a Cork manifest into a new folder
   start      list or set the program a source's game starts with
   run        play an archive in DOSBox Pure
   repack     rebuild an archive from its embedded manifest
@@ -184,6 +185,21 @@ Options:
 
 See [Install](Install).
 
+## replay
+
+```
+Usage: doszer replay [options] MANIFEST OUT
+
+Options:
+      --component NAME    component to install (repeatable; default: the manifest's)
+  -d, --disc FILE         ISO image of the next disc, disc 1 first (repeatable)
+      --set NAME=VALUE    placeholder value (repeatable)
+      --format FMT        output: fancy, plain (default: fancy on a terminal)
+  -h, --help              show this help
+```
+
+See [Replay](Replay).
+
 ## start
 
 ```
@@ -234,6 +250,7 @@ Options:
       --flatten           collapse single-folder chains, recording it in the manifest
       --manifest FILE     use this manifest instead of the archive's embedded one
       --ogg-quality N     Ogg Vorbis quality, -1 to 10 (default: build.ogg_quality, else 6)
+      --remove PATH       leave out a file or folder of the archive (repeatable)
       --shell NAME        use this shell instead of the runtime the archive contains
       --strict            fail on any warning
       --unembed           take out the runtime the archive contains, naming its shell

@@ -9,6 +9,7 @@ page() {
     init) echo "Init|Init" ;;
     build|repack|set|manifest) echo "Build-Repack-and-Set|Build, repack and set" ;;
     install) echo "Install|Install" ;;
+    replay) echo "Replay|Replay" ;;
     start) echo "Start|Start" ;;
     run|associate) echo "Run|Run" ;;
     convert|child|deps) echo "Parents-and-Dependencies|Parents and dependencies" ;;
@@ -44,7 +45,7 @@ ones; piped, only results, warnings and errors. `--format` takes:
 Warnings and errors go to stderr. A failed archive under a structured
 format appears in the result (`ok = false`, `errors`), and doszer exits 1.
 TXT
-for c in dump redump make init build install start run repack manifest convert child set pad prepare info deps verify lint export logs env config gui associate version; do
+for c in dump redump make init build install replay start run repack manifest convert child set pad prepare info deps verify lint export logs env config gui associate version; do
   echo
   echo "## $c"
   echo
