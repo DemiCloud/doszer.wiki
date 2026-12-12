@@ -27,6 +27,9 @@ on any failure the stage is removed. OUT must not exist.
 - `--set NAME=VALUE` fills a placeholder such as the install path
   (repeatable; the value may be empty).
 
+On a terminal, discs the manifest needs but `-d` did not give are asked
+for one by one (an empty answer stops); otherwise it is an error.
+
 ## Limits
 
 Discs are ISO images or CUE sheets (the first data track is read; audio
