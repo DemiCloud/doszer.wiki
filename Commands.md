@@ -215,6 +215,7 @@ Options:
   -n, --dry-run           show the change without writing
   -f, --force             replace an existing WINDOWS.BAT
       --wait              Windows 9x: wait for the program's process to end
+      --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --no-log            don't record this run in the logs
       --format FMT        output: fancy, plain, json, yaml, toml, csv (default: fancy on a terminal)
   -h, --help              show this help
