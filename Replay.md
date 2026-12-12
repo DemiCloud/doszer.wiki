@@ -30,6 +30,19 @@ on any failure the stage is removed. OUT must not exist.
 On a terminal, discs the manifest needs but `-d` did not give are asked
 for one by one (an empty answer stops); otherwise it is an error.
 
+## To an archive
+
+```
+doszer make --cork game.cork.toml --from disc1.iso --from disc2.iso "Example Game"
+```
+
+`make --cork` runs `replay` into the source folder, then `init`, `start` and
+`build`, as one session in the logs. The start program is the manifest's
+`[meta] start` unless `--start` is given. `--component` and `--set` pass
+through to `replay`; `--boot` and the other `make` options apply as usual.
+`--from` gives the discs here; without it, a terminal asks for them. `--cork`
+excludes `--drive`, `--floppy` and `--install`.
+
 ## Limits
 
 Discs are ISO images or CUE sheets (the first data track is read; audio

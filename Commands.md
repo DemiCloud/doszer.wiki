@@ -92,11 +92,14 @@ See [Dumping discs](Dumping-Discs).
 
 ```
 Usage: doszer make [options] --drive DRIVE | --floppy DRIVE | --from FILE... NAME [OUTPUT.dosz]
+       doszer make [options] --cork MANIFEST [--from DISC...] NAME [OUTPUT.dosz]
        doszer make [options] DIR [OUTPUT.dosz]
 
 Options:
       --audio FMT         CD audio encoding: ogg or wav
       --boot MODEL        boot model: dos, shell or os (default: from the programs)
+      --component NAME    --cork: component to install (repeatable)
+      --cork MANIFEST     install from the discs by a Cork manifest (--from: the discs)
       --dir PATH          install: the folder to extract when several changed
       --discs N           --drive, --floppy: discs or disks to dump, asking for each (default: 1)
       --display MODE      Windows 9x: switch to WxHxBPP first (640x480x8: 256 colours)
@@ -106,6 +109,7 @@ Options:
       --floppy DRIVE      dump the floppy disk in DRIVE
       --from FILE         import a disc or floppy image or a game's archive (repeatable, one per disc)
       --install           run the game's setup in DOSBox Pure first
+      --set NAME=VALUE    --cork: placeholder value (repeatable)
       --start PROGRAM     program the game starts with (default: asked, else the likely one)
       --rom-dir DIR       archive directory (default: paths.roms, else ./roms, else RetroDECK's)
       --layout LAYOUT     games in the archive directory: flat or systems (default: layout.systems)
