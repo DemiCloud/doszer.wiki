@@ -51,6 +51,11 @@ holds DOS programs. With neither, `make --cork` stops before building and names
 the directory it looked in and `--os`; an archive that cannot boot Windows
 is never written. `--boot dos` or `--boot shell` skips the check.
 
+A manifest's `[[dir]]` entries (folders the game expects but the installer
+makes empty) are created in the tree where they can be, and listed one a line
+in `CORK.DIR` at its root. An archive keeps no empty folder, so `start` has the
+guest make them ([Start](Start)).
+
 Cork matches paths case-insensitively (ASCII only) and keeps the case of
 each file's `to`; `[meta] start` may spell the path differently. `make`
 matches it against the installed tree the same way, then gives `start` the

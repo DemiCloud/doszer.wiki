@@ -18,6 +18,11 @@ For an image or a shell providing Windows 9x (its runtime manifest says so):
 - an `INSTALL.REG` in the program's folder or one above (from `install`)
   is restored first with `REGEDIT /S` (an image runs `C:\WINDOWS\REGEDIT.EXE`;
   Cork's START takes only the bare name, so a Cork shell gets that);
+- a `CORK.DIR` at the source's root (from `replay`, listing the manifest's
+  `[[dir]]` folders) becomes `MKDIR C:\X >NUL` lines in a Cork shell's
+  `WINDOWS.BAT`, parents first, before the program starts. An archive keeps
+  no empty folder, and a folder that exists only makes MKDIR print an error,
+  which the redirect hides;
 - `--display 640x480x8` switches Windows 98's mode first, with no restart
   (QuickRes: `RUNDLL DESKCP16.DLL,QUICKRES_RUNDLLENTRY`), for games that
   want 256 colours;
