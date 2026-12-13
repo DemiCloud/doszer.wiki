@@ -21,6 +21,7 @@ Commands:
   child      list a parent's programs, or make a game over it starting one
   set        change archives' parent, OS image or shell in place
   pad        show a game's gamepad mapping, or take the one made in DOSBox Pure
+  cork       install or update the Cork runtime from its latest release
   prepare    make a game-ready copy of a Windows shell or OS image
   info       show what an archive or source directory holds
   deps       show what archives need: parents, shell or OS image
@@ -361,6 +362,21 @@ Options:
 ```
 
 See [Gamepad mappings](Gamepad-Mappings).
+
+## cork
+
+```
+doszer cork - install or update the Cork runtime from its latest release
+
+Usage: doszer cork [options]
+
+Options:
+  -c, --check             show the installed and the latest version; change nothing
+      --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
+  -h, --help              show this help
+```
+
+Downloads `Cork.dosz` from the newest Cork release, checks it against the release's `SHA256SUMS`, and puts it in `system/cork/`. An older copy is replaced only after the new one verifies. The Runtimes page does the same with its Download Cork and Update buttons.
 
 ## prepare
 
