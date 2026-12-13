@@ -14,6 +14,7 @@ Commands:
   replay     install from discs by a Cork manifest into a new folder
   start      list or set the program a source's game starts with
   run        play an archive in DOSBox Pure
+  trace      run a game with call tracing on and summarise what it did
   repack     rebuild an archive from its embedded manifest
   manifest   print an archive's embedded manifest
   convert    make an archive a parent (.dosp) or a game (.dosz)
@@ -236,8 +237,25 @@ Options:
       --save-dir DIR      DOSBox Pure save directory (default: paths.saves, else ./saves, else RetroDECK's)
       --shell NAME        boot the shell NAME from the system directory, with no game
       --state FILE        resume a save state kept in a run's folder
+      --trace             trace runtime calls, saves not kept; the summary goes to the run's folder
       --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
       --format FMT        output: fancy, plain (default: fancy on a terminal)
+  -h, --help              show this help
+```
+
+See [Run](Run).
+
+## trace
+
+```
+doszer trace - run a game with call tracing on and summarise what it did
+
+Usage: doszer trace [options] ARCHIVE.dosz
+
+Options:
+      --frames N          frames to run, 60 a second (default 3600)
+      --raw FILE          also write Cork's whole trace to FILE
+      --system-dir DIR    DOSBox Pure system directory (default: paths.system, else ./system, else RetroDECK's)
   -h, --help              show this help
 ```
 

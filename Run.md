@@ -32,6 +32,27 @@ them. In the dynamic core EIP is that of the running block's start; add
 `--option cpu_core=normal` for the exact instruction. With paging on it
 watches physical page 0, not linear.
 
+## Tracing runtime calls
+
+`doszer trace GAME.dosz` plays any archive headless with call tracing on
+(`--option trace=true`: the core logs each DOS file open, create, delete,
+attribute query, search, directory change and program start, outermost call
+only, failures marked with the DOS error) and prints what it did: each
+distinct DOS call once, with a count when repeated.
+
+For a [Cork](https://github.com/DemiCloud/cork) game it also turns Cork's
+Win32 tracer on, from a temporary copy (a `CORK.TRC` in the root and
+`> C:\TRACE.TXT` on the last `START` or `WIN` line of `WINDOWS.BAT`), and adds
+each call's arguments in order with its tick, Cork's messages (a
+`MessageBox`, say), and the calls made over and over (file reads) counted,
+not listed. `--raw FILE` keeps Cork's whole trace. Cork stops the game after
+25 seconds. `--frames N` bounds the run.
+
+`doszer run --trace` does the same in the window, so you can drive the game:
+saves are not kept, and the summary is written to the run's folder (see
+[Logs](Logs)) as `TRACE.TXT`, with Cork's whole trace as `CORK-TRACE.TXT`.
+*Play (advanced)* has it as *Trace runtime calls*.
+
 ## Debugging a shell or OS image
 
 `doszer run --shell NAME` or `--os NAME` boots a shell or OS image from the

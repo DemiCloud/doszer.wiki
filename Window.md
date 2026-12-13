@@ -83,7 +83,8 @@ Right-click a game:
   left on Default unless changed (`run --option`), *Without saves*
   (`--no-saves`), and *Log core events*
   (`--option diag=true`), *Flush code cache on paging* (`diag_flush`) and
-  *No block linking* (`diag_nolink`) and *Log writes to the vector table*
+  *No block linking* (`diag_nolink`), *Trace runtime calls* (`--trace`) and
+  *Log writes to the vector table*
   (`diag_ivt`), see [Run](Run)
 - **Info**: `doszer info` laid out, linking each disc's Redump page and
   the game's MobyGames, PCGamingWiki and IGDB pages
