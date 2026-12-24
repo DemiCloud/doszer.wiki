@@ -3,8 +3,11 @@ Preview 8, `make core`), in a window of their own. The core is unpacked to
 the user cache on first use. doszer passes it options directly, so no
 frontend configuration is read or changed.
 
-Builds: linux/amd64 and linux/arm64 (glibc 2.28+, the system's SDL2;
-WSLg under WSL) and windows/amd64 (SDL bundled).
+Builds: linux/amd64, linux/arm64 and windows/amd64. The window, audio and
+gamepads come from DemiGlass; no SDL is needed.
+
+Each release binary has a CycloneDX SBOM (`.cdx.json`) listing its Go modules
+and the programs embedded in it (core, redumper, guest programs).
 
 ## Directories
 
